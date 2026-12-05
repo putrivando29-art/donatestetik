@@ -1,38 +1,47 @@
 import { motion } from 'framer-motion'
 import { useFold } from '../../lib/fold'
+import { Emblem } from '../ui/Emblem'
 
 const ease = [0.76, 0, 0.24, 1] as const
+const closedTop = { rotateX: 0, y: '0%' }
+const openTop = { rotateX: -88, y: '-4%' }
+const closedBottom = { rotateX: 0, y: '0%' }
+const openBottom = { rotateX: 88, y: '4%' }
 
-/** Tirai "Box-Fold": dua tutup box (#1E120C) melipat menutup layar lalu membuka lagi. */
+/**
+ * Tirai Box-Fold: dua lipatan kotak #1E120C menutup dari atas & bawah dengan emblem di tengah,
+ * lalu membuka menampilkan halaman tujuan. Hanya transform & opacity.
+ */
 export function BoxFold() {
   const { phase, onClosed, onOpened } = useFold()
   if (phase === 'idle') return null
-  const closed = phase === 'closing'
+  const closing = phase === 'closing'
+  // saat mount langsung di fase "open" (back/forward), mulai dari keadaan tertutup
+  const startClosed = phase === 'open'
   return (
-    <div aria-hidden="true" className="on-dark pointer-events-auto fixed inset-0 z-[90] [perspective:1600px]">
+    <div className="on-dark fixed inset-0 z-[90] [perspective:1800px]" aria-hidden="true">
       <motion.div
-        className="absolute inset-x-0 top-0 h-1/2 origin-top bg-dark"
-        initial={{ rotateX: -92, opacity: 0.6 }}
-        animate={closed ? { rotateX: 0, opacity: 1 } : { rotateX: -92, opacity: 0.6 }}
-        transition={{ duration: 0.55, ease }}
-        onAnimationComplete={() => (closed ? setTimeout(onClosed, 160) : onOpened())}
+        className="absolute inset-x-0 top-0 h-[50.5%] origin-top bg-dark"
+        initial={startClosed ? closedTop : openTop}
+        animate={closing ? closedTop : openTop}
+        transition={{ duration: 0.6, ease }}
+        onAnimationComplete={() => (closing ? window.setTimeout(onClosed, 220) : onOpened())}
       >
-        <div className="absolute inset-x-0 bottom-0 h-px bg-[#3B1F14]" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-melt" />
       </motion.div>
       <motion.div
-        className="absolute inset-x-0 bottom-0 h-1/2 origin-bottom bg-dark"
-        initial={{ rotateX: 92, opacity: 0.6 }}
-        animate={closed ? { rotateX: 0, opacity: 1 } : { rotateX: 92, opacity: 0.6 }}
-        transition={{ duration: 0.55, ease, delay: closed ? 0.06 : 0 }}
+        className="absolute inset-x-0 bottom-0 h-[50.5%] origin-bottom bg-dark"
+        initial={startClosed ? closedBottom : openBottom}
+        animate={closing ? closedBottom : openBottom}
+        transition={{ duration: 0.6, ease, delay: closing ? 0.05 : 0 }}
       />
       <motion.div
-        className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2"
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={closed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-        transition={{ duration: 0.35, delay: closed ? 0.3 : 0 }}
+        className="absolute left-1/2 top-1/2 size-[148px] -translate-x-1/2 -translate-y-1/2 md:size-[184px]"
+        initial={startClosed ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.6, rotate: -90 }}
+        animate={closing ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.7, rotate: 45 }}
+        transition={closing ? { type: 'spring', stiffness: 260, damping: 18, delay: 0.32 } : { duration: 0.3, ease }}
       >
-        <div className="rounded-full border border-gold/60 px-5 py-2 font-display text-2xl text-gold">Velvet Dough</div>
-        <span className="text-[11px] font-bold tracking-[0.3em] text-on-dark">HANDLE WITH CARE</span>
+        <Emblem className="size-full" />
       </motion.div>
     </div>
   )

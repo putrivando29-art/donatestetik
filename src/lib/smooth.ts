@@ -41,3 +41,9 @@ export function scrollToTarget(hash: string, immediate = false) {
 }
 
 export { gsap, ScrollTrigger }
+
+/** Kembali ke atas seketika (dipakai setelah pindah rute). */
+export function scrollToTop() {
+  if (lenis) lenis.scrollTo(0, { immediate: true, force: true })
+  window.scrollTo(0, 0)
+}

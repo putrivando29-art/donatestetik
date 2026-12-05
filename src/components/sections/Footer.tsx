@@ -1,4 +1,5 @@
-import { useFold } from '../../lib/fold'
+import { routes } from '../../lib/routes'
+import { RouteLink } from '../ui/RouteLink'
 import { hangingPath } from '../ui/drip'
 
 const footerDrip = hangingPath(18, 0.7, [
@@ -10,17 +11,9 @@ const footerDrip = hangingPath(18, 0.7, [
   { x: 1330, w: 22, len: 28 },
 ])
 
-const nav = [
-  { href: '#top', label: 'Beranda' },
-  { href: '#crafted', label: 'Crafted to Melt' },
-  { href: '#flavors', label: 'Flavor Showcase' },
-  { href: '#grab', label: 'Grab a Donut' },
-  { href: '#box', label: 'Build Your Box' },
-]
 
 /** Footer editorial dengan tepi lelehan krim di atas latar gelap. */
 export function Footer() {
-  const { go } = useFold()
   return (
     <footer className="on-dark relative bg-dark text-on-dark">
       <svg aria-hidden="true" className="absolute inset-x-0 top-0 h-[70px] w-full md:h-[120px]" viewBox="0 0 1440 120" preserveAspectRatio="none">
@@ -37,19 +30,15 @@ export function Footer() {
           <nav aria-label="Navigasi footer" className="md:col-span-3">
             <p className="text-xs font-bold tracking-[0.2em] text-gold">JELAJAHI</p>
             <ul className="mt-4 space-y-1">
-              {nav.map((n) => (
-                <li key={n.href}>
-                  <a
-                    href={n.href}
+              {routes.map((n) => (
+                <li key={n.to}>
+                  <RouteLink
+                    to={n.to}
                     data-cursor="EXPLORE"
-                    onClick={(e) => {
-                      e.preventDefault()
-                      go(n.href)
-                    }}
-                    className="inline-flex min-h-11 items-center text-on-dark/90 underline-offset-4 hover:text-gold hover:underline"
+                    className="inline-flex min-h-11 min-w-11 items-center text-on-dark/90 underline-offset-4 hover:text-gold hover:underline"
                   >
                     {n.label}
-                  </a>
+                  </RouteLink>
                 </li>
               ))}
             </ul>

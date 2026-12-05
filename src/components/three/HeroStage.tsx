@@ -37,6 +37,21 @@ function stepInertia(d: DragState, dt: number) {
 function Rig({ flavor, entered, reduced, scroll, drag }: Omit<Props, 'rim'>) {
   const group = useRef<THREE.Group>(null)
   const drop = useRef({ y: 3.2, s: 0.85 })
+  const spin = useRef({ v: 0, pop: 1 })
+  const prevFlavor = useRef(flavor)
+
+  // Ganti rasa: putaran cepat 360° + sedikit "pop" saat glasir berganti warna.
+  useEffect(() => {
+    if (prevFlavor.current === flavor) return
+    prevFlavor.current = flavor
+    if (reduced) return
+    const tl = gsap.timeline()
+    tl.to(spin.current, { v: spin.current.v + Math.PI * 2, duration: 1.1, ease: 'power3.out' }, 0)
+    tl.fromTo(spin.current, { pop: 0.9 }, { pop: 1, duration: 0.9, ease: 'elastic.out(1, 0.4)' }, 0)
+    return () => {
+      tl.progress(1)
+    }
+  }, [flavor, reduced])
 
   useEffect(() => {
     if (!entered) return
@@ -59,12 +74,12 @@ function Rig({ flavor, entered, reduced, scroll, drag }: Omit<Props, 'rim'>) {
     stepInertia(d, dt)
     const p = scroll.current
     const idle = reduced ? 0 : state.clock.elapsedTime * 0.18
-    g.rotation.y = idle + d.y + p * Math.PI * 2
+    g.rotation.y = idle + d.y + spin.current.v + p * Math.PI * 2
     g.rotation.x = 0.62 + d.x + p * 0.5
     g.rotation.z = -0.12 + Math.sin(state.clock.elapsedTime * 0.6) * (reduced ? 0 : 0.03)
     g.position.y = drop.current.y - p * 0.9
     g.position.z = -p * 2.4
-    g.scale.setScalar(drop.current.s)
+    g.scale.setScalar(drop.current.s * spin.current.pop)
   })
 
   return (

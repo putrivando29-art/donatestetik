@@ -1,5 +1,20 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
-import { flavorById, type BoxSize, type FlavorId } from './flavors'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { boxLabel, boxSizes, flavorById, type BoxSize, type FlavorId } from './flavors'
+
+const KEY = 'velvet-dough-box'
+
+/** Isi box disimpan di sessionStorage browser (tanpa akun, tanpa server). */
+function restore(): { size: BoxSize; items: FlavorId[] } {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(KEY) ?? 'null')
+    const size = boxSizes.find((s) => s === raw?.size) ?? 6
+    const items = Array.isArray(raw?.items) ? raw.items.filter((x: string) => x in flavorById).slice(0, size) : []
+    return { size, items }
+  } catch {
+    return { size: 6, items: [] }
+  }
+}
+
 
 interface BoxCtx {
   size: BoxSize
@@ -16,20 +31,28 @@ interface BoxCtx {
 const Ctx = createContext<BoxCtx | null>(null)
 
 export function BoxProvider({ children }: { children: ReactNode }) {
-  const [size, setSizeState] = useState<BoxSize>(6)
-  const [items, setItems] = useState<FlavorId[]>([])
+  const [initial] = useState(restore)
+  const [size, setSizeState] = useState<BoxSize>(initial.size)
+  const [items, setItems] = useState<FlavorId[]>(initial.items)
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(KEY, JSON.stringify({ size, items }))
+    } catch {
+      /* mode privat: abaikan */
+    }
+  }, [size, items])
   const [announcement, setAnnouncement] = useState('')
 
   const setSize = useCallback((s: BoxSize) => {
     setSizeState(s)
     setItems((prev) => prev.slice(0, s))
-    setAnnouncement(`Box isi ${s} dipilih.`)
+    setAnnouncement(`${boxLabel[s]} dipilih.`)
   }, [])
 
   const add = useCallback(
     (id: FlavorId) => {
       if (items.length >= size) {
-        setAnnouncement(`Box isi ${size} sudah penuh.`)
+        setAnnouncement(`${boxLabel[size]} sudah penuh.`)
         return false
       }
       setItems([...items, id])
@@ -70,7 +93,7 @@ export function BoxProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 
-// eslint-disable-next-line react/only-export-components
+// oxlint-disable-next-line react/only-export-components
 export function useBox() {
   const v = useContext(Ctx)
   if (!v) throw new Error('useBox di luar BoxProvider')

@@ -10,6 +10,7 @@ import { risingPath } from '../ui/drip'
 import { LineReveal } from '../ui/LineReveal'
 import { MagneticButton } from '../ui/MagneticButton'
 import { Particles, type Particle } from '../ui/Particles'
+import { RouteLink } from '../ui/RouteLink'
 
 const HeroStage = lazy(() => import('../three/HeroStage'))
 
@@ -27,6 +28,9 @@ const particles: Particle[] = [
 const H = 160
 const dripStart = risingPath(H, 34, 10)
 const dripEnd = risingPath(H, 132, 24)
+// lapisan glasir rasa di belakang lelehan cokelat (puncak berselang-seling)
+const glazeStart = risingPath(H, 52, -12)
+const glazeEnd = risingPath(H, 150, -28)
 
 export function Hero({ entered }: { entered: boolean }) {
   const { flavor, setFlavor } = useTheme()
@@ -49,6 +53,7 @@ export function Hero({ entered }: { entered: boolean }) {
       const st = { trigger: section.current, start: 'top top', end: 'bottom top', scrub: reduced ? true : 1 }
       gsap.to(scroll, { current: 1, ease: 'none', scrollTrigger: st })
       gsap.fromTo(dripPath.current, { attr: { d: dripStart } }, { attr: { d: dripEnd }, ease: 'none', scrollTrigger: st })
+      gsap.fromTo('[data-glaze-wave]', { attr: { d: glazeStart } }, { attr: { d: glazeEnd }, ease: 'none', scrollTrigger: st })
     }, section)
     return () => ctx.revert()
   }, [reduced])
@@ -144,27 +149,23 @@ export function Hero({ entered }: { entered: boolean }) {
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <MagneticButton
-              href="#box"
+              href="/box"
               cursor="ADD BOX"
               onClick={(e) => {
                 e.preventDefault()
-                go('#box')
+                go('/box')
               }}
             >
               Build a Box
               <span aria-hidden="true">→</span>
             </MagneticButton>
-            <a
-              href="#flavors"
+            <RouteLink
+              to="/menu"
               data-cursor="EXPLORE"
-              onClick={(e) => {
-                e.preventDefault()
-                go('#flavors')
-              }}
               className="inline-flex min-h-11 items-center text-[15px] font-bold underline decoration-2 underline-offset-[6px]"
             >
-              Jelajahi rasa
-            </a>
+              Lihat menu
+            </RouteLink>
           </div>
           <p className="mt-6 text-sm text-cocoa" aria-live="polite">
             {flavor.name} · {formatIDR(flavor.price)} per donat
@@ -173,6 +174,16 @@ export function Hero({ entered }: { entered: boolean }) {
       </div>
 
       <svg aria-hidden="true" className="absolute inset-x-0 bottom-[-1px] h-[120px] w-full md:h-[160px]" viewBox={`0 0 1440 ${H}`} preserveAspectRatio="none">
+        {flavors.map((f) => (
+          <path
+            key={f.id}
+            data-glaze-wave
+            d={glazeStart}
+            fill={f.melt}
+            className="transition-opacity duration-700"
+            style={{ opacity: f.id === flavor.id ? 1 : 0 }}
+          />
+        ))}
         <path ref={dripPath} d={dripStart} fill="#3B1F14" />
       </svg>
     </section>

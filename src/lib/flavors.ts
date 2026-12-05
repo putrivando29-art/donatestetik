@@ -96,6 +96,8 @@ export const flavorById = Object.fromEntries(flavors.map((f) => [f.id, f])) as R
 export const boxSizes = [4, 6, 12] as const
 export type BoxSize = (typeof boxSizes)[number]
 
+export const boxLabel: Record<BoxSize, string> = { 4: 'Box of 4', 6: 'Box of 6', 12: 'Party Box 12' }
+
 export const formatIDR = (n: number) => 'Rp' + n.toLocaleString('id-ID')
 
 export const renderSrc = (id: FlavorId, view: 'top' | 'angle') => `/renders/${id}-${view}.webp`

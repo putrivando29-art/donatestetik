@@ -6,14 +6,14 @@ import { LineReveal } from '../ui/LineReveal'
 import { TiltCard } from '../ui/TiltCard'
 
 /** "Grab a Donut": grid 4 kolom kartu tilt. */
-export function FlavorGrid() {
+export function FlavorGrid({ asPage = false }: { asPage?: boolean }) {
   const { add, isFull, items } = useBox()
   return (
-    <section id="grab" aria-labelledby="grab-title" className="relative mx-auto max-w-[1440px] px-5 py-24 md:px-20 md:py-32">
+    <section id="grab" aria-labelledby="grab-title" className={`relative mx-auto max-w-[1440px] px-5 md:px-20 ${asPage ? 'pb-24 pt-32 md:pb-32 md:pt-44' : 'py-24 md:py-32'}`}>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-xs font-bold tracking-[0.3em] text-cocoa">MENU HARI INI</p>
-          <LineReveal id="grab-title" lines={['Grab a Donut']} className="mt-3 text-[clamp(2.75rem,7vw,6rem)]" />
+          <p className="text-xs font-bold tracking-[0.3em] text-cocoa">MENU</p>
+          <LineReveal as={asPage ? 'h1' : 'h2'} play={asPage ? true : undefined} delay={asPage ? 0.45 : 0} id="grab-title" lines={['Grab a Donut']} className="mt-3 text-[clamp(2.75rem,8vw,7rem)]" />
         </div>
         <p className="max-w-sm text-cocoa">Setiap donat dibuat dari adonan brioche yang sama. Yang membedakan hanya glasir dan taburannya.</p>
       </div>
@@ -42,8 +42,15 @@ export function FlavorGrid() {
                     <span className="absolute left-4 top-4 font-display text-lg">{f.index}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-2xl">{f.name}</h3>
+                    <h2 className="text-2xl">{f.name}</h2>
                     <p className="mt-2 flex-1 text-[15px] text-cocoa">{f.note}</p>
+                    <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Catatan rasa">
+                      {f.notes.map((n) => (
+                        <li key={n} className="rounded-full bg-canvas px-2.5 py-1 text-xs font-semibold text-cocoa">
+                          {n}
+                        </li>
+                      ))}
+                    </ul>
                     <div className="mt-5 flex items-center justify-between gap-3">
                       <span className="font-display text-xl">{formatIDR(f.price)}</span>
                       <button

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '../../lib/motion'
 import { gsap } from '../../lib/smooth'
@@ -6,6 +7,7 @@ import { hangingPath } from '../ui/drip'
 import { rise, stagger } from '../../lib/variants'
 import { LineReveal } from '../ui/LineReveal'
 import { Particles, type Particle } from '../ui/Particles'
+import { RouteLink } from '../ui/RouteLink'
 
 const steps = [
   { n: '01', title: 'Adonan diistirahatkan', body: 'Brioche mentega difermentasi perlahan semalaman agar seratnya halus dan ringan.' },
@@ -25,7 +27,7 @@ const DH = 260
 const dripShort = hangingPath(26, 0.45)
 const dripLong = hangingPath(26, 1.45)
 
-export function CraftedToMelt() {
+export function CraftedToMelt({ teaser = false }: { teaser?: boolean }) {
   const section = useRef<HTMLElement>(null)
   const drip = useRef<SVGPathElement>(null)
   const reduced = useReducedMotion()
@@ -70,6 +72,15 @@ export function CraftedToMelt() {
             </motion.li>
           ))}
         </motion.ol>
+        {teaser && (
+          <RouteLink
+            to="/story"
+            data-cursor="EXPLORE"
+            className="mt-10 inline-flex min-h-11 items-center gap-2 font-bold text-gold underline decoration-2 underline-offset-[6px]"
+          >
+            Baca cerita kami <ArrowRight size={18} aria-hidden="true" />
+          </RouteLink>
+        )}
       </div>
       <svg
         aria-hidden="true"

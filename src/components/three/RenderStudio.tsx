@@ -30,7 +30,7 @@ export default function RenderStudio() {
         gl={{ preserveDrawingBuffer: true, alpha: true, antialias: true }}
         onCreated={({ camera: c }) => c.lookAt(0, view === 'top' ? 0 : -0.15, 0)}
       >
-        <Studio rim={flavor.light} />
+        <Studio rim={flavor.light} instant />
         <group rotation={[0, view === 'top' ? 0.4 : -0.5, 0]}>
           <DonutModel
             flavor={flavor.id}

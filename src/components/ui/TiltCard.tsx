@@ -3,7 +3,7 @@ import type { ReactNode, PointerEvent as RPointerEvent } from 'react'
 import { useFinePointer, useReducedMotion } from '../../lib/motion'
 
 /** Kartu 3D tilt dengan kilau (sheen) dan bayangan yang ikut bergeser. */
-export function TiltCard({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function TiltCard({ children, className = '', cursor = 'TILT' }: { children: ReactNode; className?: string; cursor?: string }) {
   const fine = useFinePointer()
   const reduced = useReducedMotion()
   const px = useMotionValue(0.5)
@@ -33,7 +33,7 @@ export function TiltCard({ children, className = '' }: { children: ReactNode; cl
   }
 
   return (
-    <div className={`relative [perspective:1000px] ${className}`} onPointerMove={move} onPointerLeave={leave} data-cursor="TILT">
+    <div className={`relative [perspective:1000px] ${className}`} onPointerMove={move} onPointerLeave={leave} data-cursor={cursor}>
       <motion.div
         aria-hidden="true"
         className="absolute inset-x-6 bottom-0 top-10 rounded-[28px] bg-melt/25 blur-2xl"

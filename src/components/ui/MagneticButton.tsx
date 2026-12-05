@@ -1,6 +1,8 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { useRef, type ReactNode, type MouseEvent as RMouseEvent } from 'react'
+import { flavors } from '../../lib/flavors'
 import { useFinePointer, useReducedMotion } from '../../lib/motion'
+import { useTheme } from '../../lib/theme'
 
 type Variant = 'theme' | 'choco' | 'gold'
 
@@ -34,6 +36,7 @@ export function MagneticButton({ children, href, onClick, variant = 'theme', cur
   const sx = useSpring(x, { stiffness: 220, damping: 16, mass: 0.6 })
   const sy = useSpring(y, { stiffness: 220, damping: 16, mass: 0.6 })
   const c = palette[variant]
+  const { flavor } = useTheme()
 
   const onMove = (e: RMouseEvent<HTMLElement>) => {
     if (!fine || reduced || !ref.current) return
@@ -48,11 +51,21 @@ export function MagneticButton({ children, href, onClick, variant = 'theme', cur
 
   const inner = (
     <>
-      <span aria-hidden="true" className="liquid absolute inset-x-[-6%] bottom-0 top-[-30%]" style={{ color: c.fill }}>
+      {variant === 'theme' &&
+        flavors.map((f) => (
+          // warna CTA tema berpindah lewat crossfade (opacity), bukan animasi warna
+          <span
+            key={f.id}
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 transition-opacity duration-700"
+            style={{ background: f.cta, opacity: f.id === flavor.id ? 1 : 0 }}
+          />
+        ))}
+      <span aria-hidden="true" className="liquid absolute inset-x-[-6%] bottom-0 top-[-30%]" style={{ color: variant === 'theme' ? flavor.ctaHover : c.fill }}>
         <svg className="absolute left-0 top-0 h-5 w-full" viewBox="0 0 120 20" preserveAspectRatio="none">
           <path d="M0 20V10c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0v10Z" fill="currentColor" />
         </svg>
-        <span className="absolute inset-x-0 bottom-0 top-[19px]" style={{ background: c.fill }} />
+        <span className="absolute inset-x-0 bottom-0 top-[19px]" style={{ background: 'currentColor' }} />
       </span>
       <span className="relative z-10 flex items-center gap-2">{children}</span>
     </>
@@ -66,7 +79,7 @@ export function MagneticButton({ children, href, onClick, variant = 'theme', cur
     onClick,
     'data-cursor': cursor,
     'aria-label': ariaLabel,
-    style: { x: sx, y: sy, background: c.base, color: c.text },
+    style: { x: sx, y: sy, background: variant === 'theme' ? 'transparent' : c.base, color: c.text },
     whileTap: { scale: 0.92 },
     transition: { type: 'spring' as const, stiffness: 500, damping: 14 },
     className: `magnetic group relative inline-flex min-h-12 items-center justify-center overflow-hidden rounded-full px-7 text-[15px] font-bold tracking-tight isolate disabled:opacity-50 ${className}`,

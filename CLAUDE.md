@@ -38,8 +38,13 @@
 ## 4. Catatan implementasi (keputusan yang mengikat)
 - Lingkungan studio dimuat dari `@pmndrs/assets/hdri/studio.exr` (dibundel lokal) lewat `<Environment files=... />`,
   bukan `preset="studio"` yang mengunduh HDR dari CDN saat runtime. Hasil pencahayaan setara, tanpa ketergantungan jaringan.
-- Lelehan SVG dan seksi "Crafted to Melt" selalu `--melt-choco` (#3B1F14) agar teks `--text-on-dark` selalu lulus kontras;
-  warna tema hanya mengubah latar Hero, glasir 3D, cahaya rim, dan CTA.
+- Seksi "Crafted to Melt" selalu `--melt-choco` (#3B1F14) agar teks `--text-on-dark` selalu lulus kontras.
+  Kurva lelehan Hero punya dua lapis: lapis depan #3B1F14 (menyambung ke seksi tersebut) dan lapis glasir di belakangnya
+  yang memakai `melt` preset aktif. Tema mengubah latar Hero, lapis glasir SVG, glasir 3D, cahaya rim, dan CTA.
+- Perubahan warna tema dilakukan lewat crossfade opacity antar-lapisan (latar, kurva SVG, CTA) dan lerp warna di Three.js.
+- Rute: `/` Beranda, `/menu`, `/box`, `/story`. Semua perpindahan rute lewat `RouteLink`/`useFold().go()` agar tirai Box-Fold
+  berjalan; posisi scroll selalu kembali ke atas (`history.scrollRestoration = 'manual'`).
+- WhatsApp hanya aktif bila `VITE_WA_NUMBER` diisi. Jangan menaruh nomor default di kode.
 - Gambar donat di kartu/showcase/box adalah render dari `DonutModel` yang sama (`public/renders/`), bukan foto.
   Buat ulang dengan `npm run renders` setelah mengubah model.
 - Semua animasi wajib menghormati `prefers-reduced-motion`; kursor kustom mati pada `pointer: coarse`.

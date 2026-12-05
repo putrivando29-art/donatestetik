@@ -120,3 +120,23 @@
     animation: none;
   }
 }
+
+.emblem-ring {
+  transform-origin: 100px 100px;
+  animation: loader-spin 9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .emblem-ring {
+    animation: none;
+  }
+}
+
+/* Dialog modal ada di top layer di atas kursor kustom: kembalikan kursor sistem di dalamnya. */
+.has-custom-cursor dialog,
+.has-custom-cursor dialog * {
+  cursor: auto !important;
+}
+.has-custom-cursor dialog button,
+.has-custom-cursor dialog a {
+  cursor: pointer !important;
+}
