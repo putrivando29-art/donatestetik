@@ -10,7 +10,7 @@ import { BoxProvider } from './lib/box'
 import { FoldProvider } from './lib/fold'
 import { registerTask } from './lib/loading'
 import { initSmoothScroll, ScrollTrigger } from './lib/smooth'
-import { ThemeProvider } from './lib/theme'
+import { FlavorThemeProvider } from './lib/theme'
 import BoxPage from './pages/BoxPage'
 import HomePage from './pages/HomePage'
 import MenuPage from './pages/MenuPage'
@@ -34,7 +34,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <MotionConfig reducedMotion="user">
-        <ThemeProvider>
+        <FlavorThemeProvider>
           <BoxProvider>
             <FoldProvider>
               <a
@@ -59,7 +59,7 @@ export default function App() {
               <Cursor />
             </FoldProvider>
           </BoxProvider>
-        </ThemeProvider>
+        </FlavorThemeProvider>
       </MotionConfig>
     </BrowserRouter>
   )

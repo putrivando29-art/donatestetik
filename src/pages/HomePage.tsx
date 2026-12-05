@@ -11,7 +11,7 @@ export default function HomePage({ entered }: { entered: boolean }) {
       <Hero entered={entered} />
       <CraftedToMelt teaser />
       {/* ruang untuk tetesan cokelat yang menggantung dari seksi sebelumnya */}
-      <div className="pt-[150px] md:pt-[260px]">
+      <div className="pt-[160px] md:pt-[260px]">
         <Showcase />
       </div>
       <BoxTeaser />

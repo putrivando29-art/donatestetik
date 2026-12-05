@@ -32,7 +32,6 @@ export function OrderPanel() {
         href={wa}
         target="_blank"
         rel="noopener noreferrer"
-        data-cursor="EXPLORE"
         aria-disabled={empty}
         onClick={(e) => empty && e.preventDefault()}
         className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink px-5 text-[15px] font-bold text-ink transition-transform active:scale-95 aria-disabled:opacity-50 ${full ? 'w-full' : ''}`}
@@ -64,7 +63,7 @@ export function OrderPanel() {
         </button>
       </div>
       <div className="mt-4 flex flex-wrap gap-3">
-        <MagneticButton variant="choco" cursor="EXPLORE" disabled={empty} onClick={() => dialog.current?.showModal()}>
+        <MagneticButton variant="choco" disabled={empty} onClick={() => dialog.current?.showModal()}>
           Preview Order
         </MagneticButton>
         {waButton()}

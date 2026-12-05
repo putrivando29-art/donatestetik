@@ -11,7 +11,6 @@ const footerDrip = hangingPath(18, 0.7, [
   { x: 1330, w: 22, len: 28 },
 ])
 
-
 /** Footer editorial dengan tepi lelehan krim di atas latar gelap. */
 export function Footer() {
   return (
@@ -34,7 +33,6 @@ export function Footer() {
                 <li key={n.to}>
                   <RouteLink
                     to={n.to}
-                    data-cursor="EXPLORE"
                     className="inline-flex min-h-11 min-w-11 items-center text-on-dark/90 underline-offset-4 hover:text-gold hover:underline"
                   >
                     {n.label}
@@ -55,7 +53,6 @@ export function Footer() {
         </p>
         <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-on-dark/15 pt-6 text-sm text-on-dark/80">
           <p>© 2026 Velvet Dough · Proyek demo</p>
-          <p>Gambar donat: render 3D prosedural, bukan foto produk.</p>
         </div>
       </div>
     </footer>

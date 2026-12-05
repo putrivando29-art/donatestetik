@@ -13,7 +13,6 @@ export default function MenuPage() {
           <p className="max-w-xl font-display text-[clamp(1.75rem,3.4vw,3rem)] leading-[1.02]">Sudah tahu favoritmu? Susun kotakmu sendiri.</p>
           <RouteLink
             to="/box"
-            data-cursor="ADD BOX"
             className="inline-flex min-h-12 items-center gap-2 rounded-full bg-gold px-6 font-bold text-ink transition-transform active:scale-95"
           >
             Buka Box Builder <ArrowRight size={18} aria-hidden="true" />

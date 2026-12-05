@@ -10,7 +10,7 @@ let lenis: Lenis | null = null
 /** Lenis + ScrollTrigger dalam satu ticker GSAP. Mati bila prefers-reduced-motion. */
 export function initSmoothScroll() {
   if (prefersReducedMotion() || lenis) return () => {}
-  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, touchMultiplier: 1.2 })
+  lenis = new Lenis({ lerp: 0.08, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.2 })
   lenis.on('scroll', ScrollTrigger.update)
   const raf = (time: number) => lenis?.raf(time * 1000)
   gsap.ticker.add(raf)

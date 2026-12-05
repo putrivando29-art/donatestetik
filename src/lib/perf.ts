@@ -1,13 +1,12 @@
 import { useSyncExternalStore } from 'react'
-import { useReducedMotion } from './motion'
 import { hasWebGL } from './webgl'
 
 /**
  * Tingkat render Hero 3D:
  *  - high   : desktop, DPR hingga 2, geometri penuh
- *  - lite   : layar < 768px, DPR hingga 1.5, geometri & bayangan lebih ringan
- *  - static : tanpa WebGL, prefers-reduced-motion, Save-Data, atau memori perangkat <= 2 GB
- *             -> gambar render statis, chunk Three.js tidak diunduh sama sekali
+ *  - lite   : layar < 768px, Save-Data, atau memori perangkat <= 2 GB: DPR hingga 1.5, geometri lebih ringan
+ *  - static : tanpa WebGL -> gambar render statis, chunk Three.js tidak diunduh sama sekali
+ * prefers-reduced-motion tetap memakai 3D, tetapi dalam pose diam tanpa koreografi scroll.
  */
 export type RenderTier = 'high' | 'lite' | 'static'
 
@@ -34,8 +33,7 @@ function constrainedDevice() {
 }
 
 export function useRenderTier(): RenderTier {
-  const reduced = useReducedMotion()
   const mobile = useIsMobile()
-  if (!hasWebGL() || reduced || constrainedDevice()) return 'static'
-  return mobile ? 'lite' : 'high'
+  if (!hasWebGL()) return 'static'
+  return mobile || constrainedDevice() ? 'lite' : 'high'
 }

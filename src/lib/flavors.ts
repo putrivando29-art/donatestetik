@@ -14,11 +14,18 @@ export interface Flavor {
   cta: string
   ctaHover: string
   text: string
+  /** Warna glasir 3D = warna luberan SVG & latar seksi "Crafted to Melt". */
   glaze3d: string
+  /** Teks di atas warna luberan (kontras >= 6:1, dihitung). */
+  meltText: string
+  meltBorder: string
   light: string
+  toppingType: ToppingType
   /** Warna topping 3D (bukan teks). */
   toppings: string[]
 }
+
+export type ToppingType = 'shavings' | 'sprinkles' | 'pistachio' | 'biscoff'
 
 export const flavors: Flavor[] = [
   {
@@ -26,8 +33,8 @@ export const flavors: Flavor[] = [
     index: '01',
     name: 'Belgian Dark Melt',
     short: 'Dark Melt',
-    note: 'Ganache cokelat Belgia 70% yang lumer di atas brioche mentega, ditabur serpihan cokelat sangrai.',
-    notes: ['Kakao 70%', 'Brioche mentega', 'Serpihan cokelat'],
+    note: 'Ganache cokelat Belgia 70% yang lumer di atas brioche mentega, ditabur serutan cokelat dan remah emas.',
+    notes: ['Kakao 70%', 'Brioche mentega', 'Serutan cokelat'],
     price: 32000,
     heroBg: '#F2DFCE',
     melt: '#3B1F14',
@@ -35,25 +42,31 @@ export const flavors: Flavor[] = [
     ctaHover: '#4E2010',
     text: '#1E120C',
     glaze3d: '#3B1F14',
+    meltText: '#FAF3EB',
+    meltBorder: 'rgba(250, 243, 235, 0.18)',
     light: '#F4C382',
-    toppings: ['#24130B', '#4A2716', '#6B3D22', '#E9D6BD'],
+    toppingType: 'shavings',
+    toppings: ['#1E0E08', '#5C331F', '#F4C382'],
   },
   {
     id: 'berry',
     index: '02',
     name: 'Raspberry Glaze',
-    short: 'Raspberry',
-    note: 'Glasir raspberry asam-manis dengan potongan stroberi kering beku yang renyah di setiap gigitan.',
-    notes: ['Raspberry', 'Stroberi kering beku', 'Vanila'],
+    short: 'Raspberry Pink',
+    note: 'Glasir raspberry pink yang asam-manis, dihujani sprinkles warna-warni yang renyah di setiap gigitan.',
+    notes: ['Raspberry', 'Vanila', 'Sprinkles'],
     price: 30000,
     heroBg: '#FADFE6',
-    melt: '#D95376',
+    melt: '#F48FB1',
     cta: '#B2284B',
     ctaHover: '#8F1E3B',
     text: '#1E120C',
-    glaze3d: '#D95376',
+    glaze3d: '#F48FB1',
+    meltText: '#2B0D18',
+    meltBorder: 'rgba(43, 13, 24, 0.16)',
     light: '#FFB3C6',
-    toppings: ['#A3213F', '#C83A57', '#E7A0B1'],
+    toppingType: 'sprinkles',
+    toppings: ['#FFFFFF', '#FFE066', '#FF5C8A', '#7BDFF2', '#C9184A'],
   },
   {
     id: 'matcha',
@@ -64,30 +77,36 @@ export const flavors: Flavor[] = [
     notes: ['Matcha Kyoto', 'Cokelat putih', 'Pistachio'],
     price: 34000,
     heroBg: '#E2F0E4',
-    melt: '#4F7D55',
+    melt: '#78B071',
     cta: '#2D5A36',
     ctaHover: '#21452A',
     text: '#162B1B',
-    glaze3d: '#4F7D55',
+    glaze3d: '#78B071',
+    meltText: '#102412',
+    meltBorder: 'rgba(16, 36, 18, 0.16)',
     light: '#B7DFBA',
-    toppings: ['#5F8A35', '#86A94A', '#A8B86A', '#9C7A4E'],
+    toppingType: 'pistachio',
+    toppings: ['#95C66B', '#D9ED92', '#FFFDF7'],
   },
   {
     id: 'caramel',
     index: '04',
     name: 'Salted Caramel',
     short: 'Caramel',
-    note: 'Karamel mentega yang dimasak perlahan, ditutup kristal garam laut untuk akhir rasa yang gurih.',
-    notes: ['Karamel mentega', 'Garam laut', 'Gula aren'],
+    note: 'Karamel mentega yang dimasak perlahan, ditabur remah biskuit karamel dan kristal garam laut yang gurih.',
+    notes: ['Karamel mentega', 'Remah biskuit', 'Garam laut'],
     price: 31000,
     heroBg: '#FAE8D2',
-    melt: '#C67229',
+    melt: '#E0913E',
     cta: '#9E4B0C',
     ctaHover: '#7C3A08',
     text: '#1E120C',
-    glaze3d: '#C67229',
+    glaze3d: '#E0913E',
+    meltText: '#241306',
+    meltBorder: 'rgba(36, 19, 6, 0.16)',
     light: '#F7C98B',
-    toppings: ['#FFFFFF', '#F5EEE4', '#EADFCF'],
+    toppingType: 'biscoff',
+    toppings: ['#A45A2A', '#7F3F16', '#FFFFFF'],
   },
 ]
 

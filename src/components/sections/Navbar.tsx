@@ -53,7 +53,6 @@ export function Navbar() {
                 <RouteLink
                   to={r.to}
                   aria-current={active ? 'page' : undefined}
-                  data-cursor="EXPLORE"
                   className="relative inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-ink"
                 >
                   {r.label}
@@ -65,7 +64,6 @@ export function Navbar() {
         <div className="flex items-center gap-1.5">
           <RouteLink
             to="/box"
-            data-cursor="ADD BOX"
             className="inline-flex min-h-11 items-center gap-2 rounded-full bg-cta px-4 text-sm font-bold text-white transition-colors hover:bg-cta-hover md:px-5"
           >
             <span className="sm:hidden">Box</span>

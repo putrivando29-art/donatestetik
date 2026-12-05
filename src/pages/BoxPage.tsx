@@ -2,7 +2,7 @@ import { BoxSlots } from '../components/box/BoxSlots'
 import { FlavorPickCards } from '../components/box/FlavorPickCards'
 import { OrderPanel } from '../components/box/OrderPanel'
 import { SizePicker } from '../components/box/SizePicker'
-import { LineReveal } from '../components/ui/LineReveal'
+import { MaskedTextReveal } from '../components/ui/MaskedTextReveal'
 import { usePageMeta } from '../lib/usePageMeta'
 
 export default function BoxPage() {
@@ -10,7 +10,7 @@ export default function BoxPage() {
   return (
     <div className="mx-auto max-w-[1440px] px-5 pb-40 pt-32 md:px-20 md:pb-56 md:pt-44">
       <p className="text-xs font-bold tracking-[0.3em] text-cocoa">BOX BUILDER</p>
-      <LineReveal as="h1" play delay={0.45} lines={['Build', 'Your Box']} className="mt-3 text-[clamp(3rem,9vw,8rem)]" />
+      <MaskedTextReveal as="h1" play delay={0.45} lines={['Build', 'Your Box']} className="mt-3 text-[clamp(3rem,9vw,8rem)]" />
       <p className="mt-5 max-w-lg text-cocoa">
         Pilih ukuran kotak, lalu klik kartu rasa untuk mengisi slot. Klik donat di dalam kotak untuk mengeluarkannya. Isi kotak tersimpan selama tab ini terbuka.
       </p>

@@ -52,11 +52,15 @@ function Shape({ kind }: { kind: Kind }) {
   }
 }
 
+/** Blur 1 sampai 3px: makin jauh (depth kecil) makin buram. */
+const blurFor = (depth: number) => Math.min(3, Math.max(1, 3 - (depth - 0.2) * 1.67))
+
 /**
  * Partikel parallax dekoratif: bergeser mengikuti scroll (GSAP scrub) dan mouse (lerp).
- * aria-hidden & pointer-events none; dimatikan untuk prefers-reduced-motion.
+ * aria-hidden, pointer-events none, blur 1-3px; diletakkan pemanggil di zona tepi aman.
+ * Gerak dimatikan untuk prefers-reduced-motion.
  */
-export function Particles({ items, className = '' }: { items: Particle[]; className?: string }) {
+export function Particles({ items, className = '', scroll = true }: { items: Particle[]; className?: string; scroll?: boolean }) {
   const root = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   const fine = useFinePointer()
@@ -69,6 +73,7 @@ export function Particles({ items, className = '' }: { items: Particle[]; classN
     if (!el || reduced) return
     const outers = el.querySelectorAll<HTMLElement>('[data-depth]')
     const ctx = gsap.context(() => {
+      if (!scroll) return
       outers.forEach((node) => {
         const depth = Number(node.dataset.depth)
         gsap.to(node, {
@@ -118,7 +123,7 @@ export function Particles({ items, className = '' }: { items: Particle[]; classN
       cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', onMove)
     }
-  }, [reduced, fine, mobile])
+  }, [reduced, fine, mobile, scroll])
 
   return (
     <div ref={root} aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
@@ -129,7 +134,7 @@ export function Particles({ items, className = '' }: { items: Particle[]; classN
           className="absolute will-change-transform"
           style={{ left: `${p.x}%`, top: `${p.y}%`, width: p.size, height: p.size, rotate: `${p.rot}deg` }}
         >
-          <div data-mouse={p.depth} className="size-full" style={{ filter: p.depth < 0.5 && !mobile ? 'blur(1.5px)' : undefined }}>
+          <div data-mouse={p.depth} className="size-full" style={{ filter: mobile ? undefined : `blur(${blurFor(p.depth).toFixed(1)}px)` }}>
             <Shape kind={p.kind} />
           </div>
         </div>

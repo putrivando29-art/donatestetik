@@ -3,11 +3,22 @@ import { flavors, renderSrc } from '../../lib/flavors'
 import { completeTask, onProgress, registerTask } from '../../lib/loading'
 import { prefersReducedMotion } from '../../lib/motion'
 import { gsap, setScrollLocked } from '../../lib/smooth'
+import { hangingPath } from '../ui/drip'
 
 const R = 92
 const CIRC = 2 * Math.PI * R
+const MIN_MS = 1800
+const EDGE = 140
+// tepi bawah tirai: gelombang lelehan dengan tetesan pendek
+const edge = hangingPath(26, 0.8, [
+  { x: 150, w: 54, len: 60 },
+  { x: 430, w: 40, len: 96 },
+  { x: 700, w: 62, len: 46 },
+  { x: 980, w: 44, len: 84 },
+  { x: 1260, w: 56, len: 58 },
+])
 
-/** Preload render + font, lalu tirai naik (translateY -100%, power4.inOut). */
+/** Preload (minimal 1.8 detik), penghitung 00% sampai 100%, lalu tirai bertepi leleh naik (power4.inOut). */
 export function Loader({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null)
   const ring = useRef<SVGCircleElement>(null)
@@ -33,11 +44,12 @@ export function Loader({ onDone }: { onDone: () => void }) {
     const shown = { v: 0 }
     let target = 0
     let finished = false
-    const minEnd = performance.now() + (prefersReducedMotion() ? 300 : 1600)
+    const minMs = prefersReducedMotion() ? 300 : MIN_MS
+    const minEnd = performance.now() + minMs
 
     const render = () => {
       const pct = Math.round(shown.v * 100)
-      if (counter.current) counter.current.textContent = String(pct)
+      if (counter.current) counter.current.textContent = String(pct).padStart(2, '0')
       if (ring.current) ring.current.style.strokeDashoffset = String(CIRC * (1 - shown.v))
       root.current?.setAttribute('aria-valuenow', String(pct))
     }
@@ -53,7 +65,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
             setGone(true)
           },
         })
-        tl.to(root.current, reduced ? { opacity: 0, duration: 0.3 } : { yPercent: -100, duration: 1.1, ease: 'power4.inOut', delay: 0.15 })
+        tl.to(root.current, reduced ? { opacity: 0, duration: 0.3 } : { y: -(window.innerHeight + EDGE + 10), duration: 1.15, ease: 'power4.inOut', delay: 0.15 })
         // donat Hero mulai jatuh saat tirai sudah setengah jalan
         tl.call(onDone, [], reduced ? 0 : 0.7)
       })
@@ -61,7 +73,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
 
     const tick = () => {
       // angka hanya boleh naik, dipercepat menuju progres sebenarnya
-      const timeCap = Math.min(1, 1 - (minEnd - performance.now()) / 1600)
+      const timeCap = Math.min(1, 1 - (minEnd - performance.now()) / minMs)
       const goal = Math.min(target, Math.max(timeCap, 0))
       shown.v += (goal - shown.v) * 0.12
       if (goal >= 1 && shown.v > 0.995) shown.v = 1
@@ -115,10 +127,13 @@ export function Loader({ onDone }: { onDone: () => void }) {
         />
       </div>
       <p className="font-display text-[clamp(4rem,12vw,8rem)] leading-none text-gold tabular-nums" aria-hidden="true">
-        <span ref={counter}>0</span>
+        <span ref={counter}>00</span>
         <span className="text-[0.45em] align-top">%</span>
       </p>
       <p className="absolute bottom-10 text-xs font-bold tracking-[0.32em] text-on-dark">VELVET DOUGH · ARTISANAL GLAZED DONUTS</p>
+      <svg aria-hidden="true" className="absolute inset-x-0 top-[calc(100%-1px)] w-full" style={{ height: EDGE }} viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <path d={edge} fill="#1E120C" />
+      </svg>
     </div>
   )
 }

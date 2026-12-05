@@ -18,7 +18,7 @@ interface Props {
  * Teks muncul per baris dari balik masker.
  * Pengamat viewport dipasang di elemen induk: anak yang ter-clip masker tidak pernah "terlihat" oleh IntersectionObserver.
  */
-export function LineReveal({ lines, as = 'h2', className = '', play, delay = 0, id }: Props) {
+export function MaskedTextReveal({ lines, as = 'h2', className = '', play, delay = 0, id }: Props) {
   const MotionTag = tags[as]
   const controlled = play !== undefined
   const trigger = controlled

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { useBox } from '../../lib/box'
 import { flavors, formatIDR, renderSrc } from '../../lib/flavors'
 import { rise, stagger } from '../../lib/variants'
-import { LineReveal } from '../ui/LineReveal'
+import { MaskedTextReveal } from '../ui/MaskedTextReveal'
 import { TiltCard } from '../ui/TiltCard'
 
 /** "Grab a Donut": grid 4 kolom kartu tilt. */
@@ -13,7 +13,7 @@ export function FlavorGrid({ asPage = false }: { asPage?: boolean }) {
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="text-xs font-bold tracking-[0.3em] text-cocoa">MENU</p>
-          <LineReveal as={asPage ? 'h1' : 'h2'} play={asPage ? true : undefined} delay={asPage ? 0.45 : 0} id="grab-title" lines={['Grab a Donut']} className="mt-3 text-[clamp(2.75rem,8vw,7rem)]" />
+          <MaskedTextReveal as={asPage ? 'h1' : 'h2'} play={asPage ? true : undefined} delay={asPage ? 0.45 : 0} id="grab-title" lines={['Grab a Donut']} className="mt-3 text-[clamp(2.75rem,8vw,7rem)]" />
         </div>
         <p className="max-w-sm text-cocoa">Setiap donat dibuat dari adonan brioche yang sama. Yang membedakan hanya glasir dan taburannya.</p>
       </div>
@@ -30,7 +30,7 @@ export function FlavorGrid({ asPage = false }: { asPage?: boolean }) {
             <motion.li key={f.id} variants={rise}>
               <TiltCard className="h-full">
                 <article className="flex h-full flex-col">
-                  <div className="relative aspect-square" style={{ background: f.heroBg }}>
+                  <div data-cursor="VIEW" className="relative aspect-square" style={{ background: f.heroBg }}>
                     <img
                       src={renderSrc(f.id, 'angle')}
                       alt={`Donat ${f.name}`}
@@ -55,7 +55,6 @@ export function FlavorGrid({ asPage = false }: { asPage?: boolean }) {
                       <span className="font-display text-xl">{formatIDR(f.price)}</span>
                       <button
                         type="button"
-                        data-cursor="ADD BOX"
                         disabled={isFull}
                         onClick={() => add(f.id)}
                         className="inline-flex min-h-11 items-center gap-2 rounded-full bg-cta px-4 text-sm font-bold text-white transition-[transform,background-color] hover:bg-cta-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"

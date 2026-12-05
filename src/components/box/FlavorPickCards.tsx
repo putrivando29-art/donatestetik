@@ -20,14 +20,14 @@ export function FlavorPickCards({ compact = false }: { compact?: boolean }) {
         const count = items.filter((x) => x === f.id).length
         return (
           <motion.li key={f.id} variants={rise}>
-            <TiltCard className="h-full" cursor="ADD BOX">
+            <TiltCard className="h-full">
               <button
                 type="button"
                 disabled={isFull}
                 onClick={() => add(f.id)}
                 className="flex h-full w-full flex-col text-left focus-visible:outline-offset-[-4px] disabled:cursor-not-allowed"
               >
-                <span className="relative block aspect-[4/3] w-full" style={{ background: f.heroBg }}>
+                <span data-cursor="VIEW" className="relative block aspect-[4/3] w-full" style={{ background: f.heroBg }}>
                   <img
                     src={renderSrc(f.id, 'angle')}
                     alt=""

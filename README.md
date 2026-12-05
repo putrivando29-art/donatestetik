@@ -16,27 +16,28 @@ React 19 + Vite + TypeScript, Tailwind CSS v4, Framer Motion, GSAP ScrollTrigger
 Setiap perpindahan rute memakai transisi **Box-Fold**: dua lipatan kotak #1E120C menutup dari atas dan bawah dengan emblem bulat "VELVET DOUGH" #F4C382, lalu membuka di halaman tujuan dengan scroll kembali ke atas. Isi kotak tersimpan di `sessionStorage`, jadi tetap ada saat pindah halaman.
 
 ## Fitur
-1. **Loader**: render donat berputar, cincin progres `#F4C382`, penghitung 0–100% berbasis aset yang benar-benar dimuat (gambar render, font, kesiapan 3D). Tirai naik dengan `translateY(-100%)` `power4.inOut`, lalu donat Hero jatuh memantul.
-2. **Hero 3D**: environment studio (HDR lokal dari `@pmndrs/assets`), rim light sesuai tema, `ContactShadows`. Model dari `public/models/donut.glb` bila ada; jika tidak, donat prosedural (brioche dengan noise, glasir `MeshPhysicalMaterial` berclearcoat dengan tepi bergelombang dan tetesan, topping instanced per rasa). Saat scroll donat berputar 360° dan mundur, sementara permukaan lelehan SVG `#3B1F14` naik ke seksi *Crafted to Melt*. Donat bisa diseret (inersia).
-3. **4 tema rasa**: Belgian Dark Melt, Raspberry Glaze, Kyoto Matcha, Salted Caramel. Latar, glasir 3D, rim light, dan CTA ikut berubah.
-4. **Partikel parallax**: serpihan cokelat, stroberi kering, remah pistachio, tetesan glasir; bergerak mengikuti scroll dan mouse.
-5. **Reveal**: heading muncul per baris dari balik masker, kartu dengan stagger 0.08.
-6. **Kartu tilt 3D** dengan kilau dan bayangan dinamis.
-7. **CTA magnetik** dengan isian cair dari bawah dan klik memantul.
-8. **Kursor kustom** (titik + cincin lerp) dengan label `DRAG 3D`, `TILT`, `EXPLORE`, `ADD BOX`; mati pada `pointer: coarse`.
-9. **Pinned Flavor Showcase** 01/04 sampai 04/04, **Grab a Donut** (grid 4 kolom), **Build Your Box** (4/6/12), transisi **Box-Fold** saat navigasi, footer editorial dengan tepi lelehan.
-
-Semua animasi menghormati `prefers-reduced-motion` (Lenis, parallax, dan rotasi otomatis dimatikan).
+1. **Loader** (minimal 1.8 detik): donat berputar di atas `#1E120C`, cincin progres `#F4C382`, penghitung `00%` sampai `100%` berbasis aset yang benar-benar dimuat (gambar render, font, frame pertama kanvas 3D). Tirai bertepi gelombang leleh naik dengan `power4.inOut`, lalu donat Hero jatuh memantul.
+2. **FlavorThemeContext** (`src/lib/theme.tsx`): `activeFlavor` global yang menyuntikkan CSS variables ke `:root` (`--hero-*`, `--active-melt-color`, `--active-melt-text`, `--active-melt-border`). Tirai luberan, latar dan teks *Crafted to Melt*, serta tetesan di bawahnya membaca variabel ini, jadi tidak ada warna lelehan yang di-hardcode.
+3. **`<DonutCanvas3D />`** (WebGL, `@react-three/fiber` + `drei`): brioche `TorusGeometry(64, 128)` dengan displacement organik dan pita goreng pucat `#ECC89B`; glasir tebal bertepi bergelombang dengan 9 tetesan (`MeshPhysicalMaterial`, roughness 0.12, clearcoat 1); 44 topping instanced sesuai rasa (serutan + remah emas, sprinkles kapsul, pistachio, remah biskuit + garam laut). Idle: melayang sinus, rotasi Y pelan, miring mengikuti mouse, putaran spring 360 derajat setiap ganti rasa. Bisa diseret (inersia).
+4. **Pinned Scroll Stage** (Hero, 240vh, `sticky top-0 h-screen`), satu timeline GSAP `scrub: 0.8`:
+   - 0 sampai 0.48: teks Hero naik 90px dan memudar; donat ke tengah, terbalik (rotasi X sampai 1.15 pi, Z 0.35), lalu jatuh.
+   - 0.12 sampai 0.90: setiap topping lepas pada `releaseThreshold` deterministik (0.12 sampai 0.36), jatuh dengan $y \mathrel{-}= v_{fall}\,u^2$ di mana $u = \frac{p - thr}{1 - thr}$, bergoyang dan berputar 3D. Scroll balik menempelkannya lagi.
+   - 0.32 sampai 1.00: `<LiquidMeltCurtain />` (7 tetesan Bezier tebal) menuang ke bawah, menutup 100% layar pada 0.85, dan menyambung mulus ke latar *Crafted to Melt*.
+5. **Crafted to Melt**: warna mengikuti rasa aktif (`transition-colors duration-500`), tetesan di bawahnya bergerak terus (GSAP sine yoyo tak berujung).
+6. **CTA & pill magnetik** (`useSpring` stiffness 220, damping 18, tarikan maksimal 8px), isian cair dari bawah, tekan `scale(0.96)`, panah bergeser saat hover.
+7. **Kursor**: titik 6px (lerp 0.28) + cincin 28px (lerp 0.14) yang membesar transparan ke 38px di atas tombol/tautan. Pill label kecil `DRAG`/`VIEW` hanya di atas kanvas 3D dan foto kartu produk. Mati pada `pointer: coarse`.
+8. **Pinned Flavor Showcase** 01/04 sampai 04/04 dengan donat 3D 360 sampai 440px (putar + skala memantul setiap ganti slide), **Grab a Donut**, **Build Your Box** (4/6/12), transisi **Box-Fold**, partikel parallax di zona tepi aman (blur 1 sampai 3px, `pointer-events: none`).
 
 ## Performa & aksesibilitas gerak
-- **Tingkat render Hero** (`src/lib/perf.ts`):
-  - `high` (layar ≥ 768px): DPR maksimal 2, geometri penuh, bayangan 512px.
-  - `lite` (layar < 768px): DPR maksimal 1.5, geometri dan bayangan lebih ringan, separuh partikel tanpa blur.
-  - `static` (tanpa WebGL, `prefers-reduced-motion: reduce`, Save-Data, atau memori perangkat ≤ 2 GB): gambar render statis. Chunk Three.js tidak diunduh sama sekali.
-- Kanvas berhenti merender (`frameloop="never"`) saat Hero di luar viewport. Loop mouse partikel juga berhenti saat tidak terlihat.
-- Semua ScrollTrigger dibuat di dalam `gsap.context()` dan dibersihkan dengan `ctx.revert()` saat komponen unmount. Pada audit 7 kali pindah halaman, jumlah trigger stabil (Beranda 18, Menu 0, Box 0, Cerita 6), satu pin-spacer, tanpa kanvas tertinggal.
-- Three.js, R3F, dan HDR dipisah ke chunk lazy (`three-core`, `r3f`, `hdri`) yang hanya dimuat Hero. Halaman pertama memuat sekitar 205 kB gzip JavaScript.
-- `prefers-reduced-motion: reduce`: Lenis, parallax, kursor lerp, tilt, CTA magnetik, putaran donat, dan donat 3D dimatikan atau diganti versi statis. Loader memudar, bukan menggeser.
+- **Tingkat render** (`src/lib/perf.ts`):
+  - `high` (layar >= 768px): DPR maksimal 2, geometri penuh, bayangan 512px.
+  - `lite` (layar < 768px, Save-Data, atau memori perangkat <= 2 GB): DPR maksimal 1.5, geometri dan bayangan lebih ringan.
+  - `static` (tanpa WebGL): gambar render statis, chunk Three.js tidak diunduh.
+- Kanvas berhenti merender (`frameloop="never"`) saat di luar viewport.
+- Semua ScrollTrigger dibuat di dalam `gsap.context()` dan dibersihkan dengan `ctx.revert()` saat unmount. Audit 6 kali pindah halaman: Beranda 2 trigger, halaman lain 0, stabil.
+- Three.js, R3F, dan HDR ada di chunk lazy (`three-core`, `r3f`, `hdri`); `/menu`, `/box`, `/story` tidak mengunduhnya.
+- Lingkungan pencahayaan memakai `city.exr` dari `@pmndrs/assets` yang dibundel lokal (`<Environment files=... />`), bukan `preset="city"` yang mengunduh HDR dari CDN saat runtime.
+- `prefers-reduced-motion: reduce`: Lenis, parallax, kursor lerp, tilt, tarikan magnetik, idle dan putaran donat dimatikan; Hero tidak di-pin (tinggi normal) dan donat 3D tampil dalam pose diam. Loader memudar, bukan menggeser.
 
 ## Perintah
 ```bash

@@ -29,6 +29,10 @@
   --hero-cta: #6b2f1a;
   --hero-cta-hover: #4e2010;
   --hero-light: #f4c382;
+  /* Rasa aktif: luberan SVG, seksi "Crafted to Melt", dan teks di atasnya */
+  --active-melt-color: #3b1f14;
+  --active-melt-text: #faf3eb;
+  --active-melt-border: rgba(250, 243, 235, 0.18);
 }
 
 @layer base {
@@ -57,7 +61,7 @@
     font-weight: 800;
     letter-spacing: -0.03em;
     font-optical-sizing: auto;
-    line-height: 0.95;
+    line-height: 1.08;
   }
   :focus-visible {
     outline: 2px solid var(--color-cta);
@@ -66,6 +70,10 @@
   .on-dark :focus-visible {
     outline-color: var(--color-gold);
   }
+  /* di atas warna luberan rasa aktif: outline mengikuti warna teksnya */
+  .on-melt :focus-visible {
+    outline-color: var(--active-melt-text);
+  }
   ::selection {
     background: var(--color-gold);
     color: var(--color-ink);
@@ -73,11 +81,12 @@
 }
 
 @layer utilities {
+  /* Masker reveal: ruang dalam agar kaki "V" dan ekor "g p y" Fraunces tidak terpotong */
   .line-mask {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.16em;
-    margin-bottom: -0.16em;
+    padding: 0.06em 0.04em 0.16em;
+    margin: -0.06em -0.04em -0.16em;
   }
   .line-mask > span {
     display: block;
@@ -98,7 +107,9 @@
   transition: transform 0.6s var(--ease-velvet);
 }
 .magnetic:hover .liquid,
-.magnetic:focus-visible .liquid {
+.magnetic:focus-visible .liquid,
+.magnetic:focus-within .liquid,
+.magnetic:has(:checked) .liquid {
   transform: translateY(0);
 }
 @media (prefers-reduced-motion: reduce) {
