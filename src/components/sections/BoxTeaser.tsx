@@ -11,14 +11,14 @@ export function BoxTeaser() {
     <section aria-labelledby="teaser-title" className="mx-auto max-w-[1440px] px-5 py-24 md:px-20 md:py-32">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-xs font-bold tracking-[0.3em] text-cocoa">TANPA AKUN, TANPA LOGIN</p>
+          <p className="text-xs font-bold tracking-[0.3em] text-cocoa">NO ACCOUNT, NO LOGIN</p>
           <MaskedTextReveal id="teaser-title" lines={['Build Your Box']} className="mt-3 text-[clamp(2.5rem,6.4vw,5.5rem)]" />
         </div>
         <RouteLink
           to="/box"
           className="inline-flex min-h-11 items-center gap-2 text-[15px] font-bold underline decoration-2 underline-offset-[6px]"
         >
-          Buka Box Builder lengkap <ArrowRight size={18} aria-hidden="true" />
+          Open the full Box Builder <ArrowRight size={18} aria-hidden="true" />
         </RouteLink>
       </div>
       <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-5">
@@ -32,7 +32,7 @@ export function BoxTeaser() {
             to="/box"
             className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-cta px-6 font-bold text-white transition-colors hover:bg-cta-hover"
           >
-            Lanjut ke Preview Order <ArrowRight size={18} aria-hidden="true" />
+            Continue to Preview Order <ArrowRight size={18} aria-hidden="true" />
           </RouteLink>
         </div>
       </div>

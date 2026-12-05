@@ -36,6 +36,6 @@ export function FlavorThemeProvider({ children }: { children: ReactNode }) {
 // oxlint-disable-next-line react/only-export-components
 export function useFlavorTheme() {
   const v = useContext(FlavorThemeContext)
-  if (!v) throw new Error('useFlavorTheme di luar FlavorThemeProvider')
+  if (!v) throw new Error('useFlavorTheme must be used inside FlavorThemeProvider')
   return v
 }

@@ -97,7 +97,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
     <div
       ref={root}
       role="progressbar"
-      aria-label="Memuat Velvet Dough"
+      aria-label="Loading Velvet Dough"
       aria-valuemin={0}
       aria-valuemax={100}
       className="on-dark fixed inset-0 z-[80] flex flex-col items-center justify-center gap-10 bg-dark text-on-dark"

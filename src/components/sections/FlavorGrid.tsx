@@ -15,7 +15,7 @@ export function FlavorGrid({ asPage = false }: { asPage?: boolean }) {
           <p className="text-xs font-bold tracking-[0.3em] text-cocoa">MENU</p>
           <MaskedTextReveal as={asPage ? 'h1' : 'h2'} play={asPage ? true : undefined} delay={asPage ? 0.45 : 0} id="grab-title" lines={['Grab a Donut']} className="mt-3 text-[clamp(2.75rem,8vw,7rem)]" />
         </div>
-        <p className="max-w-sm text-cocoa">Setiap donat dibuat dari adonan brioche yang sama. Yang membedakan hanya glasir dan taburannya.</p>
+        <p className="max-w-sm text-cocoa">Every donut starts from the same brioche dough. Only the glaze and toppings set them apart.</p>
       </div>
       <motion.ul
         variants={stagger}
@@ -33,7 +33,7 @@ export function FlavorGrid({ asPage = false }: { asPage?: boolean }) {
                   <div data-cursor="VIEW" className="relative aspect-square" style={{ background: f.heroBg }}>
                     <img
                       src={renderSrc(f.id, 'angle')}
-                      alt={`Donat ${f.name}`}
+                      alt={`${f.name} donut`}
                       width={900}
                       height={900}
                       loading="lazy"
@@ -44,7 +44,7 @@ export function FlavorGrid({ asPage = false }: { asPage?: boolean }) {
                   <div className="flex flex-1 flex-col p-6">
                     <h2 className="text-2xl">{f.name}</h2>
                     <p className="mt-2 flex-1 text-[15px] text-cocoa">{f.note}</p>
-                    <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Catatan rasa">
+                    <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Flavor notes">
                       {f.notes.map((n) => (
                         <li key={n} className="rounded-full bg-canvas px-2.5 py-1 text-xs font-semibold text-cocoa">
                           {n}
@@ -59,14 +59,14 @@ export function FlavorGrid({ asPage = false }: { asPage?: boolean }) {
                         onClick={() => add(f.id)}
                         className="inline-flex min-h-11 items-center gap-2 rounded-full bg-cta px-4 text-sm font-bold text-white transition-[transform,background-color] hover:bg-cta-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                       >
-                        Tambah
+                        Add
                         {count > 0 && (
                           <span className="rounded-full bg-white/20 px-1.5 text-xs tabular-nums">
-                            <span className="sr-only">, sudah </span>
+                            <span className="sr-only">, already </span>
                             {count}
                           </span>
                         )}
-                        <span className="sr-only"> {f.name} ke box</span>
+                        <span className="sr-only"> {f.name} to the box</span>
                       </button>
                     </div>
                   </div>

@@ -7,7 +7,7 @@ export function SizePicker({ name = 'box-size' }: { name?: string }) {
   const { size, setSize } = useBox()
   return (
     <fieldset>
-      <legend className="mb-3 text-xs font-bold tracking-[0.2em] text-cocoa">UKURAN KOTAK</legend>
+      <legend className="mb-3 text-xs font-bold tracking-[0.2em] text-cocoa">BOX SIZE</legend>
       <div className="grid grid-cols-3 gap-1 rounded-full border border-crust bg-surface p-1">
         {boxSizes.map((s) => (
           <label key={s} className="relative">

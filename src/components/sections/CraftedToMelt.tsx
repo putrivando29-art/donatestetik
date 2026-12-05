@@ -9,9 +9,9 @@ import { MaskedTextReveal } from '../ui/MaskedTextReveal'
 import { RouteLink } from '../ui/RouteLink'
 
 const steps = [
-  { n: '01', title: 'Adonan diistirahatkan', body: 'Brioche mentega difermentasi perlahan semalaman agar seratnya halus dan ringan.' },
-  { n: '02', title: 'Digoreng sampai keemasan', body: 'Satu batch kecil sekali goreng, menyisakan pita pucat khas di pinggang donat.' },
-  { n: '03', title: 'Dicelup selagi hangat', body: 'Glasir dituang di suhu yang tepat sehingga menetes, lalu mengeras jadi lapisan berkilau.' },
+  { n: '01', title: 'Rested dough', body: 'Our butter brioche proofs slowly overnight, so the crumb turns soft, fine, and light.' },
+  { n: '02', title: 'Fried to golden', body: 'Small batches fried once, leaving the signature pale ring around the waist of each donut.' },
+  { n: '03', title: 'Dipped while warm', body: 'The glaze is poured at just the right temperature so it drips, then sets into a glossy shell.' },
 ]
 
 const DH = 220
@@ -36,7 +36,7 @@ export function CraftedContent({ teaser = false, play, compact = false }: Conten
       <p className="mb-4 text-xs font-bold tracking-[0.3em] md:mb-6">CRAFTED TO MELT</p>
       <MaskedTextReveal
         id="crafted-title"
-        lines={['Lembut di dalam,', 'berkilau di luar,', 'lumer di lidah.']}
+        lines={['Soft on the inside,', 'glossy on the outside,', 'melting on the tongue.']}
         play={play}
         className={`max-w-5xl ${compact ? 'text-[clamp(2.1rem,min(6vw,8.5svh),5.5rem)]' : 'text-[clamp(2.6rem,7vw,6.25rem)]'}`}
       />
@@ -56,7 +56,7 @@ export function CraftedContent({ teaser = false, play, compact = false }: Conten
       </motion.ol>
       {teaser && (
         <RouteLink to="/story" className="mt-6 inline-flex min-h-11 items-center gap-2 font-bold underline decoration-2 underline-offset-[6px] md:mt-10">
-          Baca cerita kami <ArrowRight size={18} aria-hidden="true" />
+          Read our story <ArrowRight size={18} aria-hidden="true" />
         </RouteLink>
       )}
     </div>

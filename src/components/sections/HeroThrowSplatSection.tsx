@@ -206,12 +206,12 @@ export function HeroThrowSplatSection({ entered }: { entered: boolean }) {
             <p className="mb-3 text-xs font-bold tracking-[0.28em] text-cocoa md:mb-4">ARTISANAL GLAZED DONUTS</p>
             <MaskedTextReveal as="h1" id="hero-title" lines={['Velvet', 'Dough']} play={entered} className="text-[clamp(3.25rem,min(14vw,14svh),10rem)]" />
             <p className="mt-4 hidden max-w-md text-lg leading-relaxed text-cocoa md:block">
-              Brioche mentega yang lembut, dicelup glasir hangat sampai lumer pelan di lidah. Pilih rasamu, lalu scroll: donatnya terlempar ke kaca layarmu.
+              Soft butter brioche, dipped in warm glaze until it slowly melts on your tongue. Pick your flavor, then scroll: the donut gets thrown at your screen.
             </p>
           </div>
           <div className="md:max-w-[46%]">
             <fieldset className="pointer-events-auto mt-6">
-              <legend className="mb-3 text-xs font-bold tracking-[0.2em] text-cocoa">PILIH RASA</legend>
+              <legend className="mb-3 text-xs font-bold tracking-[0.2em] text-cocoa">PICK A FLAVOR</legend>
               <div className="flex flex-wrap gap-2">
                 {flavors.map((f) => (
                   <FlavorPill key={f.id} f={f} checked={activeFlavor.id === f.id} onSelect={() => setActiveFlavor(f.id)} />
@@ -230,11 +230,11 @@ export function HeroThrowSplatSection({ entered }: { entered: boolean }) {
                 Build a Box
               </MagneticButton>
               <RouteLink to="/menu" className="inline-flex min-h-11 items-center text-[15px] font-bold underline decoration-2 underline-offset-[6px]">
-                Lihat menu
+                See the menu
               </RouteLink>
             </div>
             <p className="mt-3 text-sm text-cocoa md:mt-5" aria-live="polite">
-              {activeFlavor.name} · {formatIDR(activeFlavor.price)} per donat
+              {activeFlavor.name} · {formatIDR(activeFlavor.price)} per donut
             </p>
           </div>
         </div>

@@ -23,11 +23,11 @@ export function Footer() {
           <div className="md:col-span-6">
             <p className="text-xs font-bold tracking-[0.3em] text-gold">VELVET DOUGH</p>
             <p className="mt-5 max-w-md font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05]">
-              Donat brioche artisan yang dibuat untuk dinikmati pelan-pelan.
+              Artisanal brioche donuts, made to be savored slowly.
             </p>
           </div>
           <nav aria-label="Navigasi footer" className="md:col-span-3">
-            <p className="text-xs font-bold tracking-[0.2em] text-gold">JELAJAHI</p>
+            <p className="text-xs font-bold tracking-[0.2em] text-gold">EXPLORE</p>
             <ul className="mt-4 space-y-1">
               {routes.map((n) => (
                 <li key={n.to}>
@@ -42,9 +42,9 @@ export function Footer() {
             </ul>
           </nav>
           <div className="md:col-span-3">
-            <p className="text-xs font-bold tracking-[0.2em] text-gold">CATATAN</p>
+            <p className="text-xs font-bold tracking-[0.2em] text-gold">NOTE</p>
             <p className="mt-4 text-on-dark/85">
-              Ini situs demo desain. Rasa, harga, dan brand Velvet Dough bersifat ilustratif; belum ada toko fisik maupun pemesanan online.
+              This is a design demo site. The flavors, prices, and the Velvet Dough brand are illustrative; there is no physical store or online ordering yet.
             </p>
           </div>
         </div>
@@ -52,7 +52,7 @@ export function Footer() {
           Velvet Dough
         </p>
         <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-on-dark/15 pt-6 text-sm text-on-dark/80">
-          <p>© 2026 Velvet Dough · Proyek demo</p>
+          <p>© 2026 Velvet Dough · Demo project</p>
         </div>
       </div>
     </footer>

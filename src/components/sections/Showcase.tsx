@@ -74,7 +74,7 @@ export function Showcase() {
       <div className="mx-auto grid h-full max-w-[1440px] grid-rows-[auto_1fr_auto] px-5 pb-6 pt-24 md:px-20 md:pb-10 md:pt-28">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-bold tracking-[0.3em] text-cocoa">4 VARIAN ANDALAN</p>
+            <p className="text-xs font-bold tracking-[0.3em] text-cocoa">4 SIGNATURE FLAVORS</p>
             <MaskedTextReveal id="flavors-title" lines={['The Flavor Showcase']} className="mt-2 text-[clamp(1.9rem,4.4vw,3.75rem)]" />
           </div>
           <p className="font-display text-[clamp(1.75rem,3.4vw,3rem)] leading-none tabular-nums" aria-live="polite">
@@ -103,7 +103,7 @@ export function Showcase() {
           <div className="relative order-1 mx-auto aspect-square w-[min(66vw,36svh)] md:order-2 md:col-span-4 md:w-[clamp(360px,min(32vw,58svh),440px)]">
             <div aria-hidden="true" className="absolute inset-[7%] rounded-full border border-crust bg-surface/70" />
             {use3D ? (
-              <div className="absolute inset-[-8%] touch-pan-y select-none" data-cursor="DRAG" role="img" aria-label={`Donat 3D ${f.name}, bisa diputar dengan diseret`}>
+              <div className="absolute inset-[-8%] touch-pan-y select-none" data-cursor="DRAG" role="img" aria-label={`3D ${f.name} donut, drag to rotate`}>
                 <Suspense fallback={null}>
                   <DonutCanvas3D flavor={f} mode="showcase" quality={tier === 'high' ? 'high' : 'lite'} progress={turn} reduced={reduced} />
                 </Suspense>
@@ -115,7 +115,7 @@ export function Showcase() {
                     key={x.id}
                     data-flavor-img
                     src={renderSrc(x.id, 'top')}
-                    alt={x.id === f.id ? `Donat ${x.name} dilihat dari atas` : ''}
+                    alt={x.id === f.id ? `${x.name} donut seen from above` : ''}
                     aria-hidden={x.id !== f.id}
                     width={900}
                     height={900}
@@ -135,7 +135,7 @@ export function Showcase() {
                 exit={{ opacity: 0, y: -16 }}
                 transition={{ duration: 0.4, ease: easeVelvet, delay: 0.05 }}
               >
-                <p className="hidden text-xs font-bold tracking-[0.2em] text-cocoa md:block">CATATAN RASA</p>
+                <p className="hidden text-xs font-bold tracking-[0.2em] text-cocoa md:block">FLAVOR NOTES</p>
                 <ul className="flex md:mt-3 flex-wrap gap-2 md:flex-col md:items-start">
                   {f.notes.map((n) => (
                     <li key={n} className="rounded-full border border-crust bg-surface px-3 py-1 text-sm text-ink">
@@ -146,7 +146,7 @@ export function Showcase() {
                 <div className="mt-3 flex flex-wrap items-center gap-4 md:mt-5">
                   <span className="font-display text-2xl">{formatIDR(f.price)}</span>
                   <MagneticButton variant="choco" disabled={isFull} onClick={() => add(f.id)}>
-                    Tambah ke box
+                    Add to box
                   </MagneticButton>
                 </div>
               </motion.div>

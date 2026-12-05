@@ -78,6 +78,6 @@ export function FoldProvider({ children }: { children: ReactNode }) {
 // oxlint-disable-next-line react/only-export-components
 export function useFold() {
   const v = useContext(Ctx)
-  if (!v) throw new Error('useFold di luar FoldProvider')
+  if (!v) throw new Error('useFold must be used inside FoldProvider')
   return v
 }

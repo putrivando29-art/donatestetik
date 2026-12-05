@@ -41,7 +41,7 @@ export default function App() {
                 href="#main"
                 className="fixed left-4 top-4 z-[95] -translate-y-24 rounded-full bg-ink px-5 py-3 font-bold text-on-dark focus-visible:translate-y-0"
               >
-                Lewati ke konten
+                Skip to content
               </a>
               <Loader onDone={onLoaded} />
               <Navbar />

@@ -33,8 +33,8 @@ export const flavors: Flavor[] = [
     index: '01',
     name: 'Belgian Dark Melt',
     short: 'Dark Melt',
-    note: 'Ganache cokelat Belgia 70% yang lumer di atas brioche mentega, ditabur serutan cokelat dan remah emas.',
-    notes: ['Kakao 70%', 'Brioche mentega', 'Serutan cokelat'],
+    note: '70% Belgian chocolate ganache melting over buttery brioche, finished with chocolate shavings and golden crumbs.',
+    notes: ['70% cacao', 'Butter brioche', 'Chocolate shavings'],
     price: 32000,
     heroBg: '#F2DFCE',
     melt: '#3B1F14',
@@ -53,8 +53,8 @@ export const flavors: Flavor[] = [
     index: '02',
     name: 'Raspberry Glaze',
     short: 'Raspberry Pink',
-    note: 'Glasir raspberry pink yang asam-manis, dihujani sprinkles warna-warni yang renyah di setiap gigitan.',
-    notes: ['Raspberry', 'Vanila', 'Sprinkles'],
+    note: 'A sweet-tart pink raspberry glaze showered with crunchy rainbow sprinkles in every bite.',
+    notes: ['Raspberry', 'Vanilla', 'Sprinkles'],
     price: 30000,
     heroBg: '#FADFE6',
     melt: '#F48FB1',
@@ -73,8 +73,8 @@ export const flavors: Flavor[] = [
     index: '03',
     name: 'Kyoto Matcha',
     short: 'Matcha',
-    note: 'Matcha upacara Kyoto yang pahit lembut, dipadu krim cokelat putih dan remah pistachio.',
-    notes: ['Matcha Kyoto', 'Cokelat putih', 'Pistachio'],
+    note: 'Gently bitter Kyoto ceremonial matcha with white chocolate cream and pistachio crumbs.',
+    notes: ['Kyoto matcha', 'White chocolate', 'Pistachio'],
     price: 34000,
     heroBg: '#E2F0E4',
     melt: '#78B071',
@@ -93,8 +93,8 @@ export const flavors: Flavor[] = [
     index: '04',
     name: 'Salted Caramel',
     short: 'Caramel',
-    note: 'Karamel mentega yang dimasak perlahan, ditabur remah biskuit karamel dan kristal garam laut yang gurih.',
-    notes: ['Karamel mentega', 'Remah biskuit', 'Garam laut'],
+    note: 'Slow-cooked butter caramel topped with caramel biscuit crumbs and flaky sea salt crystals.',
+    notes: ['Butter caramel', 'Biscuit crumbs', 'Sea salt'],
     price: 31000,
     heroBg: '#FAE8D2',
     melt: '#E0913E',
@@ -117,6 +117,6 @@ export type BoxSize = (typeof boxSizes)[number]
 
 export const boxLabel: Record<BoxSize, string> = { 4: 'Box of 4', 6: 'Box of 6', 12: 'Party Box 12' }
 
-export const formatIDR = (n: number) => 'Rp' + n.toLocaleString('id-ID')
+export const formatIDR = (n: number) => 'Rp' + n.toLocaleString('en-US')
 
 export const renderSrc = (id: FlavorId, view: 'top' | 'angle') => `/renders/${id}-${view}.webp`

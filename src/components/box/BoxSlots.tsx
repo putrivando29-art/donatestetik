@@ -14,10 +14,10 @@ export function BoxSlots({ className = '' }: { className?: string }) {
       <div className="flex items-center justify-between px-2 pb-3 md:pb-4">
         <span className="font-display text-xl">{boxLabel[size]}</span>
         <span className="text-sm font-bold tabular-nums text-cocoa">
-          {items.length}/{size} slot terisi
+          {items.length}/{size} slots filled
         </span>
       </div>
-      <motion.ul layout className={`grid gap-2 rounded-[24px] bg-hero-choco p-2 md:gap-3 md:p-4 ${cols[size]}`} aria-label={`Isi kotak, ${items.length} dari ${size} slot terisi`}>
+      <motion.ul layout className={`grid gap-2 rounded-[24px] bg-hero-choco p-2 md:gap-3 md:p-4 ${cols[size]}`} aria-label={`Box contents, ${items.length} of ${size} slots filled`}>
         {slots.map((id, i) => (
           <motion.li layout key={i} className="relative aspect-square rounded-full bg-canvas shadow-[inset_0_4px_12px_rgba(59,31,20,0.18)]">
             <AnimatePresence>
@@ -34,7 +34,7 @@ export function BoxSlots({ className = '' }: { className?: string }) {
                 >
                   <img src={renderSrc(id, 'top')} alt="" className="size-full object-contain" />
                   <span className="sr-only">
-                    Keluarkan {flavorById[id].name} dari slot {i + 1}
+                    Remove {flavorById[id].name} from slot {i + 1}
                   </span>
                   <span
                     aria-hidden="true"

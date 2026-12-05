@@ -37,7 +37,7 @@ export function OrderPanel() {
         className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink px-5 text-[15px] font-bold text-ink transition-transform active:scale-95 aria-disabled:opacity-50 ${full ? 'w-full' : ''}`}
       >
         <MessageCircle size={18} aria-hidden="true" />
-        Pesan via WhatsApp
+        Order via WhatsApp
       </a>
     )
 
@@ -49,7 +49,7 @@ export function OrderPanel() {
             <span className="font-bold tabular-nums text-ink">
               {items.length}/{size}
             </span>{' '}
-            slot terisi{remaining > 0 && !empty ? `, sisa ${remaining}` : ''}
+            slots filled{remaining > 0 && !empty ? `, ${remaining} left` : ''}
           </p>
           <p className="mt-1 font-display text-3xl tabular-nums">{formatIDR(total)}</p>
         </div>
@@ -59,7 +59,7 @@ export function OrderPanel() {
           disabled={empty}
           className="min-h-11 rounded-full px-2 text-sm font-bold text-ink underline decoration-2 underline-offset-4 disabled:opacity-50"
         >
-          Kosongkan
+          Clear
         </button>
       </div>
       <div className="mt-4 flex flex-wrap gap-3">
@@ -68,7 +68,7 @@ export function OrderPanel() {
         </MagneticButton>
         {waButton()}
       </div>
-      <p className="mt-3 text-sm text-cocoa">Harga dummy untuk demo. Tidak perlu akun atau login.</p>
+      <p className="mt-3 text-sm text-cocoa">Dummy prices for this demo. No account or login needed.</p>
       <p className="sr-only" aria-live="polite">
         {announcement}
       </p>
@@ -87,7 +87,7 @@ export function OrderPanel() {
                 {boxLabel[size]}
               </h2>
             </div>
-            <button type="button" onClick={() => dialog.current?.close()} className="grid size-11 place-items-center rounded-full border border-crust bg-surface" aria-label="Tutup preview">
+            <button type="button" onClick={() => dialog.current?.close()} className="grid size-11 place-items-center rounded-full border border-crust bg-surface" aria-label="Close preview">
               <X size={20} />
             </button>
           </div>
@@ -104,7 +104,7 @@ export function OrderPanel() {
           </ul>
           <div className="mt-4 flex items-baseline justify-between">
             <span className="text-cocoa">
-              Total {items.length} donat{remaining > 0 ? ` (${remaining} slot kosong)` : ''}
+              Total {items.length} {items.length === 1 ? 'donut' : 'donuts'}{remaining > 0 ? ` (${remaining} empty ${remaining === 1 ? 'slot' : 'slots'})` : ''}
             </span>
             <span className="font-display text-3xl tabular-nums">{formatIDR(order.total)}</span>
           </div>
@@ -115,12 +115,12 @@ export function OrderPanel() {
               onClick={copy}
               className="min-h-12 rounded-full bg-cta px-5 font-bold text-white transition-colors hover:bg-cta-hover"
             >
-              {copied ? 'Ringkasan tersalin' : 'Salin ringkasan pesanan'}
+              {copied ? 'Summary copied' : 'Copy order summary'}
             </button>
           </div>
-          {!wa && <p className="mt-4 text-sm text-cocoa">Pemesanan lewat WhatsApp belum diaktifkan untuk situs demo ini.</p>}
+          {!wa && <p className="mt-4 text-sm text-cocoa">WhatsApp ordering is not enabled on this demo site.</p>}
           <p className="sr-only" aria-live="polite">
-            {copied ? 'Ringkasan pesanan disalin.' : ''}
+            {copied ? 'Order summary copied.' : ''}
           </p>
         </div>
       </dialog>

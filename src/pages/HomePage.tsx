@@ -6,7 +6,7 @@ import { useReducedMotion } from '../lib/motion'
 import { usePageMeta } from '../lib/usePageMeta'
 
 export default function HomePage({ entered }: { entered: boolean }) {
-  usePageMeta('Velvet Dough', 'Butik donat brioche artisan dengan glasir yang lumer. Pilih rasa, putar donat 3D, dan susun Box of 4, 6, atau Party Box 12.')
+  usePageMeta('Velvet Dough', 'An artisanal brioche donut boutique with melting glazes. Pick a flavor, spin the 3D donut, and build a Box of 4, 6, or a Party Box 12.')
   const reduced = useReducedMotion()
   return (
     <>

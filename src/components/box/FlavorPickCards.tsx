@@ -45,7 +45,7 @@ export function FlavorPickCards({ compact = false }: { compact?: boolean }) {
                       className="absolute right-3 top-3 grid size-8 place-items-center rounded-full bg-ink text-sm font-bold text-on-dark"
                     >
                       {count}
-                      <span className="sr-only"> di kotak</span>
+                      <span className="sr-only"> in the box</span>
                     </motion.span>
                   )}
                 </span>
@@ -58,7 +58,7 @@ export function FlavorPickCards({ compact = false }: { compact?: boolean }) {
                       <Plus size={18} />
                     </span>
                   </span>
-                  <span className="sr-only">Tambahkan ke kotak</span>
+                  <span className="sr-only">Add to the box</span>
                 </span>
               </button>
             </TiltCard>

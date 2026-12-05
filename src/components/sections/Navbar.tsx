@@ -24,17 +24,17 @@ export function Navbar() {
       <span aria-hidden="true" className="grid min-w-7 place-items-center rounded-full bg-white/15 px-1.5 py-0.5 text-xs tabular-nums">
         {items.length}/{size}
       </span>
-      <span className="sr-only">, {items.length} dari {size} donat di box</span>
+      <span className="sr-only">, {items.length} of {size} donuts in the box</span>
     </>
   )
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3 md:top-5 md:px-8">
       <nav
-        aria-label="Navigasi utama"
+        aria-label="Main navigation"
         className="pointer-events-auto relative mx-auto flex max-w-[1280px] items-center justify-between gap-3 rounded-[28px] border border-crust bg-surface/95 py-1.5 pl-5 pr-1.5 shadow-[0_10px_40px_-20px_rgba(59,31,20,0.45)] backdrop-blur-md"
       >
-        <RouteLink to="/" className="flex min-h-11 items-center font-display text-xl text-ink" aria-label="Velvet Dough, Beranda">
+        <RouteLink to="/" className="flex min-h-11 items-center font-display text-xl text-ink" aria-label="Velvet Dough, Home">
           Velvet<span className="text-cta">·</span>Dough
         </RouteLink>
         <ul className="hidden items-center gap-1 md:flex">
@@ -75,7 +75,7 @@ export function Navbar() {
             className="grid size-11 place-items-center rounded-full text-ink md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? 'Tutup menu' : 'Buka menu'}
+            aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={22} /> : <Menu size={22} />}

@@ -46,17 +46,17 @@ export function BoxProvider({ children }: { children: ReactNode }) {
   const setSize = useCallback((s: BoxSize) => {
     setSizeState(s)
     setItems((prev) => prev.slice(0, s))
-    setAnnouncement(`${boxLabel[s]} dipilih.`)
+    setAnnouncement(`${boxLabel[s]} selected.`)
   }, [])
 
   const add = useCallback(
     (id: FlavorId) => {
       if (items.length >= size) {
-        setAnnouncement(`${boxLabel[size]} sudah penuh.`)
+        setAnnouncement(`${boxLabel[size]} is full.`)
         return false
       }
       setItems([...items, id])
-      setAnnouncement(`${flavorById[id].name} ditambahkan. ${items.length + 1} dari ${size}.`)
+      setAnnouncement(`${flavorById[id].name} added. ${items.length + 1} of ${size}.`)
       return true
     },
     [items, size],
@@ -66,14 +66,14 @@ export function BoxProvider({ children }: { children: ReactNode }) {
     (i: number) => {
       const id = items[i]
       setItems(items.filter((_, j) => j !== i))
-      if (id) setAnnouncement(`${flavorById[id].name} dikeluarkan dari box.`)
+      if (id) setAnnouncement(`${flavorById[id].name} removed from the box.`)
     },
     [items],
   )
 
   const clear = useCallback(() => {
     setItems([])
-    setAnnouncement('Box dikosongkan.')
+    setAnnouncement('Box cleared.')
   }, [])
 
   const value = useMemo<BoxCtx>(
@@ -96,6 +96,6 @@ export function BoxProvider({ children }: { children: ReactNode }) {
 // oxlint-disable-next-line react/only-export-components
 export function useBox() {
   const v = useContext(Ctx)
-  if (!v) throw new Error('useBox di luar BoxProvider')
+  if (!v) throw new Error('useBox must be used inside BoxProvider')
   return v
 }
