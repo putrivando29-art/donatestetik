@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #faf3eb;
+  --color-surface: #ffffff;
+  --color-hero-choco: #f2dfce;
+  --color-dark: #1e120c;
+  --color-melt: #3b1f14;
+  --color-crust: #e5d4c3;
+  --color-ink: #1e120c;
+  --color-cocoa: #5a4035;
+  --color-on-dark: #faf3eb;
+  --color-cta: #6b2f1a;
+  --color-cta-hover: #4e2010;
+  --color-gold: #f4c382;
+  --color-berry: #b2284b;
+  --color-matcha: #2d5a36;
+  --color-caramel: #9e4b0c;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --ease-velvet: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* Diubah oleh ThemeProvider saat rasa Hero berganti */
+  --hero-bg: #f2dfce;
+  --hero-text: #1e120c;
+  --hero-cta: #6b2f1a;
+  --hero-cta-hover: #4e2010;
+  --hero-light: #f4c382;
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    -webkit-text-size-adjust: 100%;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  .font-display,
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-optical-sizing: auto;
+    line-height: 0.95;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cta);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+}
+
+@layer utilities {
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.16em;
+    margin-bottom: -0.16em;
+  }
+  .line-mask > span {
+    display: block;
+    will-change: transform;
+  }
+}
+
+@media (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Isian cair CTA magnetik: hanya transform */
+.magnetic .liquid {
+  transform: translateY(105%);
+  transition: transform 0.6s var(--ease-velvet);
+}
+.magnetic:hover .liquid,
+.magnetic:focus-visible .liquid {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .magnetic .liquid {
+    transition: none;
+  }
+}
+
+.loader-spin {
+  animation: loader-spin 3.2s linear infinite;
+}
+@keyframes loader-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-spin {
+    animation: none;
+  }
+}
