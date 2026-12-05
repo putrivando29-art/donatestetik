@@ -1,7 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useBox } from '../../lib/box'
-import { useDonutDrag } from '../../lib/drag'
 import { flavors, formatIDR, renderSrc } from '../../lib/flavors'
 import { easeVelvet, useReducedMotion } from '../../lib/motion'
 import { useRenderTier } from '../../lib/perf'
@@ -17,6 +16,7 @@ const DonutCanvas3D = lazy(() => import('../three/DonutCanvas3D'))
  * ScrollTrigger pin: true; satu tinggi layar scroll per rasa. Progres scroll memutar donat di tengah,
  * mengganti catatan rasa, dan menggeser latar antar preset lewat crossfade opacity.
  * Donat 3D memakai rasa slide (lokal), bukan rasa global Hero; setiap ganti slide: putar + skala memantul.
+ * Seret = PresentationControls drei pada grup induk donat, jadi topping selalu ikut berputar.
  */
 export function Showcase() {
   const section = useRef<HTMLElement>(null)
@@ -28,7 +28,6 @@ export function Showcase() {
   const tier = useRenderTier()
   const use3D = tier !== 'static'
   const turn = useRef(0)
-  const { drag, handlers } = useDonutDrag()
 
   useEffect(() => {
     const el = section.current
@@ -104,9 +103,9 @@ export function Showcase() {
           <div className="relative order-1 mx-auto aspect-square w-[min(66vw,36svh)] md:order-2 md:col-span-4 md:w-[clamp(360px,min(32vw,58svh),440px)]">
             <div aria-hidden="true" className="absolute inset-[7%] rounded-full border border-crust bg-surface/70" />
             {use3D ? (
-              <div className="absolute inset-[-8%] touch-pan-y select-none" data-cursor="DRAG" role="img" aria-label={`Donat 3D ${f.name}`} {...handlers}>
+              <div className="absolute inset-[-8%] touch-pan-y select-none" data-cursor="DRAG" role="img" aria-label={`Donat 3D ${f.name}, bisa diputar dengan diseret`}>
                 <Suspense fallback={null}>
-                  <DonutCanvas3D flavor={f} mode="showcase" quality={tier === 'high' ? 'high' : 'lite'} progress={turn} reduced={reduced} drag={drag} />
+                  <DonutCanvas3D flavor={f} mode="showcase" quality={tier === 'high' ? 'high' : 'lite'} progress={turn} reduced={reduced} />
                 </Suspense>
               </div>
             ) : (

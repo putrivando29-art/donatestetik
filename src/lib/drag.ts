@@ -44,3 +44,31 @@ export function useDonutDrag() {
   }
   return { drag, handlers }
 }
+
+/**
+ * Mulai seret dari titik mana pun (mis. raycast mesh R3F), lalu lacak lewat window.
+ * Dipakai Hero, karena kanvasnya full-screen dengan pointer-events: none.
+ */
+export function beginDrag(d: DragState, x: number, y: number) {
+  d.active = true
+  let lx = x
+  let ly = y
+  const move = (e: PointerEvent) => {
+    const dx = e.clientX - lx
+    const dy = e.clientY - ly
+    lx = e.clientX
+    ly = e.clientY
+    d.vy = dx * 0.01
+    d.y += d.vy
+    d.x = Math.max(-0.6, Math.min(0.6, d.x + dy * 0.004))
+  }
+  const up = () => {
+    d.active = false
+    window.removeEventListener('pointermove', move)
+    window.removeEventListener('pointerup', up)
+    window.removeEventListener('pointercancel', up)
+  }
+  window.addEventListener('pointermove', move)
+  window.addEventListener('pointerup', up)
+  window.addEventListener('pointercancel', up)
+}

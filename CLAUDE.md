@@ -47,7 +47,9 @@ Kontras meltText di atas warna melt: 13.71 / 8.02 / 6.43 / 7.08 (semua >= 4.5:1)
   clearcoat 1, clearcoatRoughness 0.06, reflectivity 0.9.
 - Lingkungan cahaya dari `@pmndrs/assets/hdri/city.exr` (dibundel lokal) lewat `<Environment files=... />`,
   bukan `preset="city"` yang mengunduh HDR dari CDN saat runtime.
-- Hero = Pinned Scroll Stage 240vh, satu timeline GSAP scrub 0.8; progres dibaca di `useFrame` lewat ref.
+- Hero = `HeroThrowSplatSection` 300vh (lempar -> splat -> meluber -> rewind), satu ScrollTrigger scrub 0.5 yang hanya
+  menulis progres; semua layer (DOM & 3D) murni fungsi p dari `src/lib/throwSplat.ts`. DILARANG state satu arah (onEnter, hasSplatted).
+- Brioche, glasir, tetesan, dan SEMUA topping wajib berada di satu `masterDonutGroup`; rotasi/drag hanya pada grup itu.
 - Kursor: titik 6px + cincin 28px; label hanya `DRAG` (kanvas 3D) atau `VIEW` (foto kartu). Tidak ada label lain.
 - Rute: `/` Beranda, `/menu`, `/box`, `/story`. Semua perpindahan rute lewat `RouteLink`/`useFold().go()` agar tirai Box-Fold
   berjalan; posisi scroll selalu kembali ke atas (`history.scrollRestoration = 'manual'`).

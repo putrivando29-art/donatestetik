@@ -20,17 +20,55 @@ const band = hangingPath(BAND, 0, [])
 const drips = dripSet.map((d) => singleDripPath(d, BAND - 2))
 const meltFill = { fill: 'var(--active-melt-color)' }
 
-/**
- * Seksi kedua. Latar, teks, garis, dan tetesan di bawahnya membaca var(--active-melt-*),
- * jadi selalu sewarna dengan tirai luberan Hero dan glasir 3D rasa aktif.
- */
-export function CraftedToMelt({ teaser = false }: { teaser?: boolean }) {
-  const section = useRef<HTMLElement>(null)
-  const reduced = useReducedMotion()
+interface ContentProps {
+  teaser?: boolean
+  /** Dikendalikan progres scroll (di dalam stage Hero). Tanpa ini: reveal saat masuk viewport. */
+  play?: boolean
+  compact?: boolean
+}
 
-  // tetesan hidup: setiap tetesan memanjang-memendek pelan (sine yoyo, tak berujung)
+/** Isi seksi "Crafted to Melt"; warna teks & garis selalu dari var(--active-melt-*). */
+export function CraftedContent({ teaser = false, play, compact = false }: ContentProps) {
+  const controlled = play !== undefined
+  const listAnim = controlled ? { animate: play ? 'show' : 'hidden' } : { whileInView: 'show', viewport: { once: true, amount: 0.3 } }
+  return (
+    <div className={`relative mx-auto max-w-[1440px] px-5 md:px-20 ${compact ? 'pb-10 pt-24 md:pb-12 md:pt-28' : 'pb-16 pt-14 md:pb-24 md:pt-20'}`}>
+      <p className="mb-4 text-xs font-bold tracking-[0.3em] md:mb-6">CRAFTED TO MELT</p>
+      <MaskedTextReveal
+        id="crafted-title"
+        lines={['Lembut di dalam,', 'berkilau di luar,', 'lumer di lidah.']}
+        play={play}
+        className={`max-w-5xl ${compact ? 'text-[clamp(2.1rem,min(6vw,8.5svh),5.5rem)]' : 'text-[clamp(2.6rem,7vw,6.25rem)]'}`}
+      />
+      <motion.ol variants={stagger} initial="hidden" {...listAnim} className={`grid gap-3 md:grid-cols-3 md:gap-5 ${compact ? 'mt-6 md:mt-10' : 'mt-16'}`}>
+        {steps.map((s) => (
+          <motion.li
+            key={s.n}
+            variants={rise}
+            className={`rounded-[28px] border transition-colors duration-500 ${compact ? 'p-5 md:p-7' : 'p-7'}`}
+            style={{ borderColor: 'var(--active-melt-border)' }}
+          >
+            <span className={`font-display ${compact ? 'text-3xl md:text-5xl' : 'text-5xl'}`}>{s.n}</span>
+            <h3 className={`leading-tight ${compact ? 'mt-2 text-xl md:mt-5 md:text-2xl' : 'mt-6 text-2xl'}`}>{s.title}</h3>
+            <p className="mt-2 md:mt-3">{s.body}</p>
+          </motion.li>
+        ))}
+      </motion.ol>
+      {teaser && (
+        <RouteLink to="/story" className="mt-6 inline-flex min-h-11 items-center gap-2 font-bold underline decoration-2 underline-offset-[6px] md:mt-10">
+          Baca cerita kami <ArrowRight size={18} aria-hidden="true" />
+        </RouteLink>
+      )}
+    </div>
+  )
+}
+
+/** Tepi bawah berupa tetesan hidup (GSAP sine yoyo tak berujung), warna var(--active-melt-color). */
+export function LiveDrips({ className = '' }: { className?: string }) {
+  const root = useRef<SVGSVGElement>(null)
+  const reduced = useReducedMotion()
   useEffect(() => {
-    if (reduced || !section.current) return
+    if (reduced || !root.current) return
     const ctx = gsap.context(() => {
       gsap.utils.toArray<SVGPathElement>('[data-live-drip]').forEach((el, i) => {
         gsap.fromTo(
@@ -47,62 +85,39 @@ export function CraftedToMelt({ teaser = false }: { teaser?: boolean }) {
           },
         )
       })
-    }, section)
+    }, root)
     return () => ctx.revert()
   }, [reduced])
+  return (
+    <svg
+      ref={root}
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-x-0 top-[calc(100%-1px)] h-[130px] w-full overflow-visible md:h-[220px] ${className}`}
+      viewBox={`0 0 1440 ${DH}`}
+      preserveAspectRatio="none"
+    >
+      <path d={band} className="transition-colors duration-500" style={meltFill} />
+      {drips.map((d, i) => (
+        <path key={i} data-live-drip d={d} className="transition-colors duration-500" style={meltFill} />
+      ))}
+    </svg>
+  )
+}
 
+/**
+ * Seksi kedua sebagai seksi biasa (halaman Cerita, dan Beranda saat prefers-reduced-motion).
+ * Di Beranda dengan gerak aktif, isi yang sama tampil di dalam stage Hero (Layer 4).
+ */
+export function CraftedToMelt({ teaser = false }: { teaser?: boolean }) {
   return (
     <section
-      ref={section}
       id="crafted"
       aria-labelledby="crafted-title"
       className="on-melt relative z-10 transition-colors duration-500"
       style={{ background: 'var(--active-melt-color)', color: 'var(--active-melt-text)' }}
     >
-      <div className="relative mx-auto max-w-[1440px] px-5 pb-16 pt-14 md:px-20 md:pb-24 md:pt-20">
-        <p className="mb-6 text-xs font-bold tracking-[0.3em] transition-colors duration-500">CRAFTED TO MELT</p>
-        <MaskedTextReveal
-          id="crafted-title"
-          lines={['Lembut di dalam,', 'berkilau di luar,', 'lumer di lidah.']}
-          className="max-w-5xl text-[clamp(2.6rem,7vw,6.25rem)]"
-        />
-        <motion.ol
-          variants={stagger}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
-          className="mt-16 grid gap-5 md:grid-cols-3"
-        >
-          {steps.map((s) => (
-            <motion.li
-              key={s.n}
-              variants={rise}
-              className="rounded-[28px] border p-7 transition-colors duration-500"
-              style={{ borderColor: 'var(--active-melt-border)' }}
-            >
-              <span className="font-display text-5xl">{s.n}</span>
-              <h3 className="mt-6 text-2xl leading-tight">{s.title}</h3>
-              <p className="mt-3">{s.body}</p>
-            </motion.li>
-          ))}
-        </motion.ol>
-        {teaser && (
-          <RouteLink to="/story" className="mt-10 inline-flex min-h-11 items-center gap-2 font-bold underline decoration-2 underline-offset-[6px]">
-            Baca cerita kami <ArrowRight size={18} aria-hidden="true" />
-          </RouteLink>
-        )}
-      </div>
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[calc(100%-1px)] overflow-visible h-[130px] w-full md:h-[220px]"
-        viewBox={`0 0 1440 ${DH}`}
-        preserveAspectRatio="none"
-      >
-        <path d={band} className="transition-colors duration-500" style={meltFill} />
-        {drips.map((d, i) => (
-          <path key={i} data-live-drip d={d} className="transition-colors duration-500" style={meltFill} />
-        ))}
-      </svg>
+      <CraftedContent teaser={teaser} />
+      <LiveDrips />
     </section>
   )
 }

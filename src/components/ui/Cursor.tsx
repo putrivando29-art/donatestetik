@@ -35,11 +35,14 @@ export function Cursor() {
       pos.y = e.clientY
       setVisible(true)
       const t = e.target as Element | null
-      if (t === lastTarget || !t?.closest) return
-      lastTarget = t
-      const tag = t.closest('[data-cursor]')?.getAttribute('data-cursor') ?? ''
+      if (!t?.closest) return
+      // label dibaca setiap gerak: atribut DRAG Hero berubah tanpa ganti elemen target (raycast 3D)
+      const interactive = !!t.closest(INTERACTIVE)
+      const tag = interactive ? '' : (t.closest('[data-cursor]')?.getAttribute('data-cursor') ?? '')
       setLabel(LABELS.has(tag) ? tag : '')
-      setHover(!!t.closest(INTERACTIVE))
+      setHover(interactive)
+      if (t === lastTarget) return
+      lastTarget = t
       setColor(getComputedStyle(t).color)
     }
     const leave = () => setVisible(false)

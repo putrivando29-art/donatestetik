@@ -65,25 +65,6 @@ export function risingPath(h: number, level: number, amp: number) {
   return d
 }
 
-/**
- * Tirai luberan Hero: 7 tetesan tebal & asimetris (viewBox 1440 x 1000).
- * Rentang x setiap tetesan (x +- 1.9 * w/2) dijaga tidak saling tumpang.
- */
-export const CURTAIN_H = 1000
-export const curtainDrips: Drip[] = [
-  { x: 120, w: 110, len: 180 },
-  { x: 330, w: 80, len: 300 },
-  { x: 560, w: 140, len: 220 },
-  { x: 780, w: 90, len: 340 },
-  { x: 990, w: 120, len: 160 },
-  { x: 1200, w: 100, len: 280 },
-  { x: 1370, w: 70, len: 200 },
-]
-/** Awal: seluruh tirai (termasuk ujung tetesan) di atas viewBox. */
-export const curtainStart = hangingPath(-340, 0.7, curtainDrips)
-/** Akhir: pita melewati dasar viewBox, layar tertutup 100%. */
-export const curtainEnd = hangingPath(CURTAIN_H + 12, 1.25, curtainDrips)
-
 /** Satu tetesan menggantung dari pita setebal `base` (untuk animasi scaleY per tetesan). */
 export function singleDripPath(dr: Drip, base: number) {
   const h = dr.w / 2
