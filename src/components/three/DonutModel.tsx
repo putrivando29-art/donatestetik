@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { flavorById, type FlavorId } from '../../lib/flavors'
-import { createDoughGeometry, createDrizzle, createGlazeGeometry, createToppings } from './donutGeometry'
+import { createDoughGeometry, createDrizzle, createGlazeGeometry, createToppings, type Quality } from './donutGeometry'
 import { getDoughTexture } from './textures'
 
 const GLB_URL = '/models/donut.glb'
@@ -29,12 +29,13 @@ function probeGlb(): Promise<string | null> {
 
 interface DonutProps {
   flavor: FlavorId
+  quality?: Quality
   /** Lompati transisi warna (dipakai render statis). */
   instant?: boolean
   onReady?: () => void
 }
 
-export function DonutModel({ flavor, instant, onReady }: DonutProps) {
+export function DonutModel({ flavor, quality, instant, onReady }: DonutProps) {
   const [glb, setGlb] = useState<string | null | undefined>(undefined)
   useEffect(() => {
     let alive = true
@@ -44,21 +45,54 @@ export function DonutModel({ flavor, instant, onReady }: DonutProps) {
     }
   }, [])
   if (glb === undefined) return null
-  return glb ? <GlbDonut url={glb} onReady={onReady} /> : <ProceduralDonut flavor={flavor} instant={instant} onReady={onReady} />
+  return glb ? (
+    <GlbDonut url={glb} flavor={flavor} instant={instant} onReady={onReady} />
+  ) : (
+    <ProceduralDonut flavor={flavor} quality={quality} instant={instant} onReady={onReady} />
+  )
 }
 
-function GlbDonut({ url, onReady }: { url: string; onReady?: () => void }) {
-  const { scene } = useGLTF(url)
-  const model = useMemo(() => {
+/** Decoder Draco disajikan lokal dari /draco/ (tanpa CDN pihak ketiga). */
+const DRACO_PATH = '/draco/'
+const GLAZE_NAME = /glaze|icing|frosting|glasir/i
+
+/**
+ * Model .glb buatan sendiri. Material yang namanya mengandung "glaze"/"icing"/"frosting"/"glasir"
+ * diwarnai ulang mengikuti preset rasa, sehingga theme switcher tetap bekerja.
+ */
+function GlbDonut({ url, flavor, instant, onReady }: { url: string; flavor: FlavorId; instant?: boolean; onReady?: () => void }) {
+  const { scene } = useGLTF(url, DRACO_PATH)
+  const target = useMemo(() => new THREE.Color(flavorById[flavor].glaze3d), [flavor])
+  const { model, glazeMats } = useMemo(() => {
     const clone = scene.clone(true)
+    const found: THREE.MeshStandardMaterial[] = []
+    clone.traverse((o) => {
+      const mesh = o as THREE.Mesh
+      if (!mesh.isMesh) return
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
+      const next = mats.map((m) => {
+        if (!GLAZE_NAME.test(m.name) && !GLAZE_NAME.test(mesh.name)) return m
+        const copy = (m as THREE.MeshStandardMaterial).clone()
+        if ('color' in copy) found.push(copy)
+        return copy
+      })
+      mesh.material = Array.isArray(mesh.material) ? next : next[0]
+    })
     const box = new THREE.Box3().setFromObject(clone)
     const size = box.getSize(new THREE.Vector3())
     const center = box.getCenter(new THREE.Vector3())
     const k = 2.9 / Math.max(size.x, size.z, 0.0001)
     clone.position.sub(center.multiplyScalar(k))
     clone.scale.setScalar(k)
-    return clone
+    return { model: clone, glazeMats: found }
   }, [scene])
+  useLayoutEffect(() => {
+    if (instant) glazeMats.forEach((m) => m.color.copy(target))
+  }, [instant, target, glazeMats])
+  useFrame((_, dt) => {
+    const k = 1 - Math.exp(-dt * 6)
+    glazeMats.forEach((m) => m.color.lerp(target, k))
+  })
   useReadySignal(onReady)
   return <primitive object={model} />
 }
@@ -73,11 +107,12 @@ function useReadySignal(onReady?: () => void) {
   })
 }
 
-function ProceduralDonut({ flavor, instant, onReady }: DonutProps) {
+function ProceduralDonut({ flavor, quality = 'high', instant, onReady }: DonutProps) {
   const f = flavorById[flavor]
-  const dough = useMemo(() => createDoughGeometry(), [])
-  const glaze = useMemo(() => createGlazeGeometry(), [])
-  const drizzle = useMemo(() => createDrizzle(), [])
+  const dough = useMemo(() => createDoughGeometry(quality), [quality])
+  const glaze = useMemo(() => createGlazeGeometry(quality), [quality])
+  const drizzle = useMemo(() => createDrizzle(quality), [quality])
+  useEffect(() => () => [dough, glaze, drizzle].forEach((g) => g.dispose()), [dough, glaze, drizzle])
   const toppings = useMemo(() => createToppings(flavor, f.toppings), [flavor, f.toppings])
   const doughTex = useMemo(() => getDoughTexture(), [])
 

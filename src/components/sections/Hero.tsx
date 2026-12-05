@@ -5,7 +5,7 @@ import { completeTask } from '../../lib/loading'
 import { useReducedMotion } from '../../lib/motion'
 import { gsap } from '../../lib/smooth'
 import { useTheme } from '../../lib/theme'
-import { hasWebGL } from '../../lib/webgl'
+import { useRenderTier } from '../../lib/perf'
 import { risingPath } from '../ui/drip'
 import { LineReveal } from '../ui/LineReveal'
 import { MagneticButton } from '../ui/MagneticButton'
@@ -13,6 +13,26 @@ import { Particles, type Particle } from '../ui/Particles'
 import { RouteLink } from '../ui/RouteLink'
 
 const HeroStage = lazy(() => import('../three/HeroStage'))
+
+/** Fallback ringan: render statis dari model yang sama, crossfade antar rasa. */
+function StaticDonut() {
+  const { flavor } = useTheme()
+  return (
+    <div className="relative mx-auto aspect-square h-full max-w-full">
+      {flavors.map((f) => (
+        <img
+          key={f.id}
+          src={renderSrc(f.id, 'angle')}
+          alt=""
+          width={900}
+          height={900}
+          className="absolute inset-0 size-full object-contain transition-opacity duration-500"
+          style={{ opacity: f.id === flavor.id ? 1 : 0 }}
+        />
+      ))}
+    </div>
+  )
+}
 
 const particles: Particle[] = [
   { kind: 'shard', x: 6, y: 18, size: 54, depth: 1.1, rot: -18 },
@@ -41,11 +61,13 @@ export function Hero({ entered }: { entered: boolean }) {
   const scroll = useRef(0)
   const drag = useRef({ y: 0, x: 0, vy: 0, vx: 0, active: false })
   const last = useRef({ x: 0, y: 0 })
-  const webgl = hasWebGL()
+  const tier = useRenderTier()
+  const use3D = tier !== 'static'
 
+  // mode statis: Three.js tidak dimuat, loader tidak perlu menunggu kanvas
   useEffect(() => {
-    if (!webgl) completeTask('hero-3d')
-  }, [webgl])
+    if (!use3D) completeTask('hero-3d')
+  }, [use3D])
 
   useEffect(() => {
     if (!section.current) return
@@ -103,22 +125,32 @@ export function Hero({ entered }: { entered: boolean }) {
         </div>
         <div
           className="relative -mx-5 mt-2 h-[min(76vw,360px)] touch-pan-y select-none md:absolute md:inset-y-0 md:right-0 md:mx-0 md:mt-0 md:h-auto md:w-[56%]"
-          data-cursor="DRAG 3D"
+          data-cursor={use3D ? 'DRAG 3D' : undefined}
           onPointerDown={down}
           onPointerMove={move}
           onPointerUp={up}
           onPointerCancel={up}
         >
-          {webgl ? (
+          {use3D ? (
             <Suspense fallback={null}>
-              <HeroStage flavor={flavor.id} entered={entered} reduced={reduced} rim={flavor.light} scroll={scroll} drag={drag} />
+              <HeroStage
+                flavor={flavor.id}
+                quality={tier === 'high' ? 'high' : 'lite'}
+                entered={entered}
+                reduced={reduced}
+                rim={flavor.light}
+                scroll={scroll}
+                drag={drag}
+              />
             </Suspense>
           ) : (
-            <img src={renderSrc(flavor.id, 'angle')} alt="" className="mx-auto h-full w-auto object-contain" />
+            <StaticDonut />
           )}
-          <p className="pointer-events-none absolute bottom-6 right-6 hidden text-xs font-bold tracking-[0.2em] text-cocoa md:block lg:bottom-48 lg:right-20">
-            SERET UNTUK MEMUTAR
-          </p>
+          {use3D && (
+            <p className="pointer-events-none absolute bottom-6 right-6 hidden text-xs font-bold tracking-[0.2em] text-cocoa md:block lg:bottom-48 lg:right-20">
+              SERET UNTUK MEMUTAR
+            </p>
+          )}
         </div>
         <div className="relative z-10 md:self-start md:[grid-column:1/span_6] lg:[grid-column:1/span_5]">
           <p className="mt-6 max-w-md text-lg leading-relaxed text-cocoa">

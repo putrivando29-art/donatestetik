@@ -5,6 +5,7 @@ import { gsap } from '../../lib/smooth'
 import type { FlavorId } from '../../lib/flavors'
 import { completeTask } from '../../lib/loading'
 import { DonutModel } from './DonutModel'
+import type { Quality } from './donutGeometry'
 import { Studio } from './Studio'
 
 export interface StageSignals {
@@ -16,6 +17,7 @@ export interface StageSignals {
 
 interface Props extends StageSignals {
   flavor: FlavorId
+  quality: Quality
   entered: boolean
   reduced: boolean
   rim: string
@@ -34,7 +36,7 @@ function stepInertia(d: DragState, dt: number) {
   d.x -= d.x * Math.min(1, dt * 1.5)
 }
 
-function Rig({ flavor, entered, reduced, scroll, drag }: Omit<Props, 'rim'>) {
+function Rig({ flavor, quality, entered, reduced, scroll, drag }: Omit<Props, 'rim'>) {
   const group = useRef<THREE.Group>(null)
   const drop = useRef({ y: 3.2, s: 0.85 })
   const spin = useRef({ v: 0, pop: 1 })
@@ -48,8 +50,9 @@ function Rig({ flavor, entered, reduced, scroll, drag }: Omit<Props, 'rim'>) {
     const tl = gsap.timeline()
     tl.to(spin.current, { v: spin.current.v + Math.PI * 2, duration: 1.1, ease: 'power3.out' }, 0)
     tl.fromTo(spin.current, { pop: 0.9 }, { pop: 1, duration: 0.9, ease: 'elastic.out(1, 0.4)' }, 0)
+    // bukan ScrollTrigger: saat rasa berganti lagi, selesaikan putaran (bukan revert) agar donat tidak meloncat balik
     return () => {
-      tl.progress(1)
+      tl.progress(1).kill()
     }
   }, [flavor, reduced])
 
@@ -59,12 +62,12 @@ function Rig({ flavor, entered, reduced, scroll, drag }: Omit<Props, 'rim'>) {
       drop.current = { y: 0, s: 1 }
       return
     }
-    const tl = gsap.timeline()
-    tl.to(drop.current, { y: 0, duration: 1.25, ease: 'bounce.out' })
-    tl.to(drop.current, { s: 1, duration: 0.9, ease: 'elastic.out(1, 0.45)' }, 0.35)
-    return () => {
-      tl.kill()
-    }
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline()
+      tl.to(drop.current, { y: 0, duration: 1.25, ease: 'bounce.out' })
+      tl.to(drop.current, { s: 1, duration: 0.9, ease: 'elastic.out(1, 0.45)' }, 0.35)
+    })
+    return () => ctx.revert()
   }, [entered, reduced])
 
   useFrame((state, dt) => {
@@ -84,7 +87,7 @@ function Rig({ flavor, entered, reduced, scroll, drag }: Omit<Props, 'rim'>) {
 
   return (
     <group ref={group} position={[0, 3.2, 0]}>
-      <DonutModel flavor={flavor} onReady={() => completeTask('hero-3d')} />
+      <DonutModel flavor={flavor} quality={quality} onReady={() => completeTask('hero-3d')} />
     </group>
   )
 }
@@ -103,13 +106,13 @@ export default function HeroStage(props: Props) {
   return (
     <div ref={wrap} className="size-full">
     <Canvas
-      dpr={[1, 2]}
+      dpr={props.quality === 'high' ? [1, 2] : [1, 1.5]}
       camera={{ position: [0, 0.3, 7.6], fov: 32 }}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+      gl={{ antialias: true, alpha: true, powerPreference: props.quality === 'high' ? 'high-performance' : 'default' }}
       frameloop={visible ? 'always' : 'never'}
       aria-hidden="true"
     >
-      <Studio rim={props.rim} shadowY={-1.15} shadowScale={5} />
+      <Studio rim={props.rim} shadowY={-1.15} shadowScale={5} shadowResolution={props.quality === 'high' ? 512 : 256} />
       <Rig {...props} />
     </Canvas>
     </div>

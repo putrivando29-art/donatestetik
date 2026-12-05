@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from '../../lib/smooth'
 import { useFinePointer, useReducedMotion } from '../../lib/motion'
+import { useIsMobile } from '../../lib/perf'
 
 type Kind = 'shard' | 'berry' | 'pistachio' | 'drop'
 
@@ -59,6 +60,9 @@ export function Particles({ items, className = '' }: { items: Particle[]; classN
   const root = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   const fine = useFinePointer()
+  const mobile = useIsMobile()
+  // layar kecil: separuh partikel, tanpa blur (filter blur mahal di GPU ponsel)
+  const visible = mobile ? items.filter((_, i) => i % 2 === 0) : items
 
   useEffect(() => {
     const el = root.current
@@ -84,7 +88,12 @@ export function Particles({ items, className = '' }: { items: Particle[]; classN
       target.x = e.clientX / window.innerWidth - 0.5
       target.y = e.clientY / window.innerHeight - 0.5
     }
+    let onScreen = true
     const loop = () => {
+      if (!onScreen) {
+        raf = 0
+        return
+      }
       cur.x += (target.x - cur.x) * 0.06
       cur.y += (target.y - cur.y) * 0.06
       inners.forEach((n) => {
@@ -93,27 +102,34 @@ export function Particles({ items, className = '' }: { items: Particle[]; classN
       })
       raf = requestAnimationFrame(loop)
     }
+    // jeda loop mouse saat lapisan partikel di luar viewport
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting
+      if (onScreen && fine && !raf) raf = requestAnimationFrame(loop)
+    })
+    io.observe(el)
     if (fine) {
       window.addEventListener('pointermove', onMove, { passive: true })
       raf = requestAnimationFrame(loop)
     }
     return () => {
       ctx.revert()
+      io.disconnect()
       cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', onMove)
     }
-  }, [reduced, fine])
+  }, [reduced, fine, mobile])
 
   return (
     <div ref={root} aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
-      {items.map((p, i) => (
+      {visible.map((p, i) => (
         <div
           key={i}
           data-depth={p.depth}
           className="absolute will-change-transform"
           style={{ left: `${p.x}%`, top: `${p.y}%`, width: p.size, height: p.size, rotate: `${p.rot}deg` }}
         >
-          <div data-mouse={p.depth} className="size-full" style={{ filter: p.depth < 0.5 ? 'blur(1.5px)' : undefined }}>
+          <div data-mouse={p.depth} className="size-full" style={{ filter: p.depth < 0.5 && !mobile ? 'blur(1.5px)' : undefined }}>
             <Shape kind={p.kind} />
           </div>
         </div>

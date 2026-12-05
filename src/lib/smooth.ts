@@ -47,3 +47,6 @@ export function scrollToTop() {
   if (lenis) lenis.scrollTo(0, { immediate: true, force: true })
   window.scrollTo(0, 0)
 }
+
+// Hanya saat pengembangan: memudahkan audit kebocoran ScrollTrigger antar-rute.
+if (import.meta.env.DEV) (window as Window & { __ST?: typeof ScrollTrigger }).__ST = ScrollTrigger

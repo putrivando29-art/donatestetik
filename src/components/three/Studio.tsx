@@ -8,12 +8,13 @@ interface Props {
   rim?: string
   shadowY?: number
   shadowScale?: number
+  shadowResolution?: number
   /** Lompati transisi warna rim (render statis). */
   instant?: boolean
 }
 
 /** Pencahayaan studio bersama untuk Hero dan render statis. Warna rim berpindah halus antar tema. */
-export function Studio({ rim = '#F4C382', shadowY = -0.62, shadowScale = 7, instant }: Props) {
+export function Studio({ rim = '#F4C382', shadowY = -0.62, shadowScale = 7, shadowResolution = 512, instant }: Props) {
   const a = useRef<THREE.SpotLight>(null)
   const b = useRef<THREE.SpotLight>(null)
   const target = useMemo(() => new THREE.Color(rim), [rim])
@@ -36,7 +37,7 @@ export function Studio({ rim = '#F4C382', shadowY = -0.62, shadowScale = 7, inst
       {/* rim light dari belakang untuk siluet glasir */}
       <spotLight ref={a} position={[-3.2, 2.6, -4]} angle={0.6} penumbra={0.8} intensity={38} color={rim} />
       <spotLight ref={b} position={[3.6, 1.2, -3.4]} angle={0.7} penumbra={1} intensity={16} color={rim} />
-      <ContactShadows position={[0, shadowY, 0]} opacity={0.38} scale={shadowScale} blur={2.4} far={1.8} resolution={512} color="#3B1F14" />
+      <ContactShadows position={[0, shadowY, 0]} opacity={0.38} scale={shadowScale} blur={2.4} far={1.8} resolution={shadowResolution} color="#3B1F14" />
     </>
   )
 }

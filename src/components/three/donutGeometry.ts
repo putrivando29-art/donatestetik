@@ -47,9 +47,11 @@ function stitchSeam(geo: THREE.BufferGeometry, slices: number, stacks: number) {
   n.needsUpdate = true
 }
 
-export function createDoughGeometry() {
-  const slices = 192
-  const stacks = 96
+export type Quality = 'high' | 'lite'
+
+export function createDoughGeometry(quality: Quality = 'high') {
+  const slices = quality === 'high' ? 192 : 112
+  const stacks = quality === 'high' ? 96 : 56
   const geo = new ParametricGeometry(
     (s, t, target) => surfacePoint(s * TAU, (t - 0.5) * TAU, 0, target),
     slices,
@@ -108,9 +110,10 @@ export function glazeOffset(s: number) {
   return GLAZE_T * (body + lip) - 0.004
 }
 
-export function createGlazeGeometry() {
-  const slices = 720
-  const stacks = 48
+export function createGlazeGeometry(quality: Quality = 'high') {
+  // tetesan sempit butuh sampel rapat di arah keliling
+  const slices = quality === 'high' ? 720 : 420
+  const stacks = quality === 'high' ? 48 : 28
   const geo = new ParametricGeometry(
     (s, t, target) => {
       const u = s * TAU
@@ -185,7 +188,7 @@ export function createToppings(id: FlavorId, palette: string[]): ToppingSet {
 }
 
 /** Gerimis karamel: tabung tipis zig-zag di atas glasir (khusus Salted Caramel). */
-export function createDrizzle() {
+export function createDrizzle(quality: Quality = 'high') {
   const pts: THREE.Vector3[] = []
   const steps = 260
   for (let i = 0; i <= steps; i++) {
@@ -198,5 +201,5 @@ export function createDrizzle() {
     pts.push(surfacePoint(u, phi, glazeOffset(s) + 0.004, new THREE.Vector3()))
   }
   const curve = new THREE.CatmullRomCurve3(pts, true)
-  return new THREE.TubeGeometry(curve, 900, 0.011, 8, true)
+  return new THREE.TubeGeometry(curve, quality === 'high' ? 900 : 480, 0.011, quality === 'high' ? 8 : 6, true)
 }

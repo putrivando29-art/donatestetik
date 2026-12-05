@@ -29,6 +29,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
     // jaring pengaman bila WebGL lambat: jangan pernah menahan pengguna > 9 detik
     const safety = window.setTimeout(() => completeTask('hero-3d'), 9000)
 
+    const ctx = gsap.context(() => {})
     const shown = { v: 0 }
     let target = 0
     let finished = false
@@ -45,15 +46,17 @@ export function Loader({ onDone }: { onDone: () => void }) {
       if (finished) return
       finished = true
       const reduced = prefersReducedMotion()
-      const tl = gsap.timeline({
-        onComplete: () => {
-          setScrollLocked(false)
-          setGone(true)
-        },
+      ctx.add(() => {
+        const tl = gsap.timeline({
+          onComplete: () => {
+            setScrollLocked(false)
+            setGone(true)
+          },
+        })
+        tl.to(root.current, reduced ? { opacity: 0, duration: 0.3 } : { yPercent: -100, duration: 1.1, ease: 'power4.inOut', delay: 0.15 })
+        // donat Hero mulai jatuh saat tirai sudah setengah jalan
+        tl.call(onDone, [], reduced ? 0 : 0.7)
       })
-      tl.to(root.current, reduced ? { opacity: 0, duration: 0.3 } : { yPercent: -100, duration: 1.1, ease: 'power4.inOut', delay: 0.15 })
-      // donat Hero mulai jatuh saat tirai sudah setengah jalan
-      tl.call(onDone, [], reduced ? 0 : 0.7)
     }
 
     const tick = () => {
@@ -73,6 +76,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
       gsap.ticker.remove(tick)
       off()
       clearTimeout(safety)
+      ctx.kill()
     }
   }, [onDone])
 
